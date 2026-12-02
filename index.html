@@ -55,6 +55,33 @@ textarea{width:100%;font:16px/1.5 Inter;padding:11px 12px;border-radius:12px;bor
 .demo{font-size:13px;font-weight:600;color:var(--red);display:block;margin-bottom:6px}
 .dots::after{content:"...";animation:blink 1s steps(4) infinite}
 @keyframes blink{0%{content:""}33%{content:"."}66%{content:".."}}
+.pfgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px}
+.pfgrid .wide{grid-column:1/-1}
+.aibox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 24px;margin:22px 0}
+.aibox summary{cursor:pointer;font-weight:600;min-height:32px}
+.aibox .pfgrid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));margin-top:10px}
+.aibox .go{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.aibox .go small{color:var(--mute)}
+.aiout{margin-top:6px}
+.aiout:empty{display:none}
+.notes{background:var(--soft);border-radius:14px;padding:14px 16px;margin:14px 0}
+.rcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:14px}
+.rcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px;box-shadow:0 10px 24px -18px rgba(90,50,0,.4)}
+.rcard h3{font-family:Lora,serif;font-size:20px;margin:4px 0 0}
+.rcard .sub{color:var(--mute);margin:0 0 6px}
+.facts{margin:0;display:grid;gap:6px}
+.facts div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;font-size:14.5px}
+.facts dt{color:var(--mute)}.facts dd{margin:0}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.acts .btn{min-height:40px;padding:0 16px;font-size:14px}
+.f-ambitious{background:var(--red);color:#fff}.f-realistic,.f-likely{background:var(--green);color:#fff}.f-safer,.f-check{background:var(--gold);color:var(--ink)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:20px 0}
+.tiles div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.tiles b{display:block;font:700 34px Lora,serif}.tiles small{color:var(--mute)}
+.dbgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.nextl{margin:0;padding-left:1.2em}.nextl li{margin:6px 0}.nextl a{color:var(--red);font-weight:600}
+.chk{list-style:none;padding-left:0}.chk li{display:flex;gap:10px;align-items:flex-start;margin:6px 0}.chk input{width:20px;height:20px;min-height:20px;flex:none;accent-color:var(--red);margin-top:3px}
+@media(max-width:860px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.dbgrid,.pfgrid{grid-template-columns:minmax(0,1fr)}.facts div{grid-template-columns:minmax(0,1fr);gap:0}}
 /* nav */
 nav{position:sticky;top:0;z-index:20;background:rgba(251,245,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
@@ -165,12 +192,12 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 <nav><div class="wrap">
   <a class="logo" href="#inicio"><b>AFRIK<i>A</i>NNE</b><small>From Africa to the world.</small></a>
   <div class="links">
-    <a href="#inicio" data-i="nHome"></a><a href="#como-funciona" data-i="nHow"></a><a href="#ferramentas" data-i="nTools"></a><a href="#ia">AFRIKANNE AI</a><a href="#percurso" data-i="nPath"></a><a href="#orcamento" data-i="nBudget"></a><a href="#sobre" data-i="nAbout"></a>
+    <a href="#inicio" data-i="nHome"></a><a href="#como-funciona" data-i="nHow"></a><a href="#ferramentas" data-i="nTools"></a><a href="#ia">AFRIKANNE AI</a><a href="#dashboard">Dashboard</a><a href="#perfil" data-i="nProfile"></a><a href="#sobre" data-i="nAbout"></a>
   </div>
   <div class="lang" role="group" aria-label="Language">
     <button id="lpt" aria-pressed="true">PT</button><button id="len" aria-pressed="false">EN</button>
   </div>
-  <a class="btn gold" href="#comecar" data-i="getStarted"></a>
+  <a class="btn gold" href="#perfil" data-i="getStarted"></a>
 </div></nav>
 
 <main class="page" data-p="inicio" hidden>
@@ -301,11 +328,37 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   <p class="note" data-i="aiDisc"></p>
 </div></section>
 </main>
+<main class="page" data-p="perfil" hidden>
+<section class="band"><div class="wrap">
+  <h2 data-i="pfH"></h2>
+  <p class="lead" data-i="pfP"></p>
+  <form class="panel" id="pfform"><div class="pfgrid" id="pfgrid"></div>
+    <div class="ctas"><button class="btn gold" type="submit" data-i="pfSave"></button><a class="btn" href="#ferramentas" data-i="pfGo"></a></div>
+    <p id="pfmsg" class="note" role="status"></p>
+  </form>
+</div></section>
+</main>
+<div id="gen"></div>
+<main class="page" data-p="dashboard" hidden>
+<section class="band"><div class="wrap">
+  <span class="eyebrow" data-i="dbEy"></span>
+  <h2 id="dbH"></h2>
+  <div class="tiles" id="dbtiles"></div>
+  <div class="dbgrid">
+    <div class="panel"><h3 data-i="dbNext"></h3><ul class="nextl" id="dbnext"></ul></div>
+    <div class="panel"><h3 data-i="dbProf"></h3><div id="dbprof"></div><a class="more" href="#perfil"><span data-i="pfEdit"></span> →</a></div>
+  </div>
+  <h3 style="margin-top:28px" data-i="dbUnis"></h3><div class="rcards" id="dbunis"></div>
+  <h3 style="margin-top:28px" data-i="dbSchol"></h3><div class="rcards" id="dbschol"></div>
+  <p class="note" data-i="dbNote"></p>
+</div></section>
+</main>
 <main class="page" data-p="percurso" hidden>
 <section class="band" id="pathway"><div class="wrap">
   <span class="badge s-live" data-i="sLive"></span>
   <h2 style="margin-top:12px" data-i="pathH"></h2>
   <p class="lead" data-i="pathP"></p>
+  <div class="aibox" data-mode="pathway"></div>
   <div class="app">
     <form class="panel" id="pform">
       <label for="pstart" data-i="qStart"></label>
@@ -335,6 +388,7 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
   <span class="badge s-live" data-i="sLive"></span>
   <h2 style="margin-top:12px" data-i="budH"></h2>
   <p class="lead" data-i="budP"></p>
+  <div class="aibox" data-mode="budget"></div>
   <div class="app">
     <form class="panel" id="bform"></form>
     <div class="panel">
@@ -388,7 +442,19 @@ footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
 <script>
 {
 const T={
-pt:{aiP:"Pergunta o que quiseres sobre estudar fora, constrói o teu personal statement com um coach e recebe uma avaliação do teu CV.",tChat:"Assistente",tPs:"Personal statement",tCv:"Avaliar CV",chatPh:"Escreve a tua pergunta...",send:"Enviar",
+pt:{nProfile:"Perfil",sAI:"Pesquisa com IA",
+pfH:"O teu perfil",pfP:"Preenche uma vez. Todas as ferramentas usam estes dados para pesquisar na web por ti. Podes mudar qualquer campo depois, aqui ou dentro de cada ferramenta.",pfSave:"Guardar perfil",pfGo:"Ver ferramentas",pfSaved:"Perfil guardado neste dispositivo.",pfEdit:"Editar perfil",
+adjust:"Os teus dados para esta pesquisa",extraL:"Detalhes extra para esta pesquisa (opcional)",extraPh:"Ex.: prefiro universidades com estágio, quero ficar perto de Londres, tenho 18 meses para me preparar...",
+searching:"A pesquisar na web. Pode demorar até 1 minuto",waitNote:"Cada pesquisa usa a IA e consulta fontes oficiais.",
+saveB:"Guardar",savedB:"Guardado ✓",removeB:"Remover",official2:"Site oficial",
+fitL:{ambitious:"Ambiciosa",realistic:"Realista",safer:"Mais segura",likely:"Provável",check:"Confirmar elegibilidade"},
+lb:{city:"Cidade",tuition:"Propinas",entry:"Requisitos",english:"Inglês",foundation:"Foundation",scholarships:"Bolsas",funding:"Valor",eligibility:"Elegibilidade",deadline:"Prazo",provider:"Entidade",duration:"Duração",cost:"Custo",type:"Tipo"},
+budFilled:"Preenchemos o orçamento com valores pesquisados. Podes editar qualquer valor.",parseErr:"A resposta não veio no formato esperado. Aqui está o texto completo:",
+dbEy:"O teu espaço",dbHi:"Bem-vindo",dbHiN:"Bem-vindo, {n}",dbNext:"Próximos passos",dbProf:"Perfil",dbUnis:"Universidades guardadas",dbSchol:"Bolsas guardadas",dbNote:"Por agora, tudo fica guardado só neste dispositivo. Na Fase 2, com login, vais ter acesso em qualquer lado.",
+tU:"Universidades guardadas",tS:"Bolsas guardadas",tP:"Progresso do percurso",tB:"Orçamento total",
+emptyU:"Ainda não guardaste universidades.",emptyS:"Ainda não guardaste bolsas.",noProf:"Perfil ainda vazio.",
+nx:{prof:"Completa o teu perfil",matcher:"Encontra universidades no University Matcher",bolsas:"Procura bolsas no Scholarship Finder",orcamento:"Calcula os custos no Budget Planner",ingles:"Vê a tua preparação de inglês",percurso:"Cria o teu percurso mês a mês",candidatura:"Prepara a checklist de candidatura"},
+aiP:"Pergunta o que quiseres sobre estudar fora, constrói o teu personal statement com um coach e recebe uma avaliação do teu CV.",tChat:"Assistente",tPs:"Personal statement",tCv:"Avaliar CV",chatPh:"Escreve a tua pergunta...",send:"Enviar",
 hello:"Olá! Sou a AFRIKANNE AI. Posso ajudar-te a escolher curso e universidade, perceber requisitos, custos, bolsas e o processo de candidatura. O que queres saber?",
 suggs:["Posso estudar no Reino Unido com as minhas qualificações angolanas?","Qual é a diferença entre Foundation Year e International Year One?","Como encontro bolsas para estudantes africanos?","O que é um CAS?"],
 psType:"O que estás a escrever?",psTypes:[["ucas","Personal statement (UCAS)"],["ml","Motivation letter"]],psCourse:"Curso",psUni:"Universidade (opcional)",psWhy:"Porque escolheste este curso?",psExp:"Experiências, projetos ou trabalho relevantes",psGoal:"Objetivos para o futuro",psDraft:"O teu rascunho (se já tiveres)",psPlan:"Ajudar a estruturar",psRev:"Avaliar o meu texto",psEmpty:"Preenche o que souberes. O coach ajuda-te a organizar as ideias e dá feedback ao teu texto. Ele não escreve o texto por ti: tem de ser teu.",
@@ -399,7 +465,7 @@ demoChat:"Quando a IA estiver ligada, vou pesquisar nas fontes oficiais (GOV.UK,
 demoPs:"#### Pontos fortes\n- Aqui vais ver o que já funciona no teu texto.\n#### O que melhorar\n- Sugestões concretas, com base no que escreveste.\n#### Estrutura sugerida\n1. Motivação para o curso\n2. Experiências que o provam\n3. Objetivos futuros",
 demoCv:"#### Impressão geral\nAqui vais ver uma avaliação honesta do teu CV.\n#### Melhorias concretas\n1. A mais importante primeiro\n2. Depois as restantes",
 needInput:"Escreve ou carrega alguma coisa primeiro.",err:"Não foi possível responder agora. Tenta outra vez.",sources:"Fontes:",thinking:"A pensar",onlyPdf:"Só aceitamos PDF até 5 MB. Para Word, guarda como PDF ou cola o texto.",nHome:"Início",nHow:"Como funciona",nTools:"Ferramentas",nPath:"Percurso",nBudget:"Orçamento",nAbout:"Sobre",
-getStarted:"Começar",tag:"O teu percurso. A nossa missão.",h1a:"From Africa",h1b:"to the world.",ctaStory:"A nossa história",hand:"Grandes sonhos. Planos reais.",
+getStarted:"O meu perfil",tag:"O teu percurso. A nossa missão.",h1a:"From Africa",h1b:"to the world.",ctaStory:"A nossa história",hand:"Grandes sonhos. Planos reais.",
 whyEy:"Mais do que informação",whyH:"Porquê a",whyP:"Não somos só uma plataforma. Somos um parceiro em cada etapa: da primeira pergunta até à tua carreira.",ourMission:"A nossa missão",
 pillars:[["cap","Percursos personalizados","Adaptados ao teu perfil, objetivos e orçamento."],["shield","Informação verificada","Sempre com ligação às fontes oficiais."],["spark","Assistente com IA","Respostas e orientação quando precisares."],["people","Comunidade africana","Estudantes, embaixadores e mentores como tu."]],
 howEy:"Como funciona",howA:"A tua jornada,",howB:"passo a passo.",howP:"Conta-nos sobre ti e transformamos isso num plano claro e personalizado.",startNow:"Começar agora",
@@ -410,9 +476,9 @@ ctaPath:"Criar o meu percurso",ctaWait:"Entrar na lista de espera",from:"De",to:
 probH:"Estudar fora não devia ser um labirinto.",probP:"A informação existe, mas está espalhada por agências, sites e redes sociais. Isto é o que mais trava os estudantes.",
 probs:["Não saber por onde começar","Requisitos de admissão pouco claros","Bolsas difíceis de encontrar","Custos reais desconhecidos","Vistos e documentos confusos","Chegar sem conhecer ninguém"],
 toolsH:"Uma jornada, dez ferramentas.",toolsP:"Cada ferramenta resolve um problema concreto. Indicamos claramente o que já funciona, o que está em desenvolvimento e o que está planeado.",
-sLive:"Disponível (versão de teste)",sDev:"Em desenvolvimento",sPlan:"Planeado",tryIt:"Experimentar",
-tools:[["University Matcher","Universidades e cursos compatíveis com as tuas notas, inglês e orçamento.","dev"],["AFRIKANNE AI","Assistente, coach de personal statement e avaliação de CV.","live","#ia"],["Build My Pathway","O teu plano passo a passo, com prazos e progresso.","live","#percurso"],["Scholarship Finder","Bolsas filtradas por nacionalidade, curso e prazo.","plan"],["Budget Planner","Quanto custa realmente estudar e viver fora.","live","#orcamento"],["Student Dashboard","Tudo o que guardaste e os teus próximos passos num só lugar.","plan"],["Application Guidance","Documentos, personal statement e prazos, organizados.","plan"],["English & Foundation","IELTS, Foundation Year, International Year One e Pre-Master's.","plan"],["Student Life","Alojamento, transportes, banco e cultura no novo país.","plan"],["Community","Estudantes, mentores e embaixadores que já fizeram o caminho.","plan"]],
-pathH:"Build My Pathway",pathP:"Responde a cinco perguntas e recebe um plano mês a mês. Marca cada etapa à medida que avanças.",
+sLive:"Disponível",sDev:"Em desenvolvimento",sPlan:"Planeado",tryIt:"Experimentar",
+tools:[["University Matcher","A IA pesquisa universidades e cursos para o teu perfil, com propinas e requisitos oficiais.","live","#matcher"],["AFRIKANNE AI","Assistente, coach de personal statement e avaliação de CV.","live","#ia"],["Build My Pathway","O teu plano mês a mês, com prazos reais pesquisados pela IA.","live","#percurso"],["Scholarship Finder","A IA procura bolsas que combinam com o teu perfil.","live","#bolsas"],["Budget Planner","A IA pesquisa propinas, renda, alimentação, transporte e comunicações.","live","#orcamento"],["Student Dashboard","Tudo o que guardaste e os teus próximos passos num só lugar.","live","#dashboard"],["Application Guidance","Processo de candidatura e checklist de documentos para o teu caso.","live","#candidatura"],["English & Foundation","Testes, cursos de inglês e programas preparatórios para o teu nível.","live","#ingles"],["Student Life","Guia prático da tua cidade: alojamento, transporte, banco, saúde, trabalho.","live","#vida"],["Community","Estudantes, mentores e embaixadores que já fizeram o caminho.","plan"]],
+pathH:"Build My Pathway",pathP:"A IA cria um plano mês a mês com prazos reais. Em baixo tens também a checklist rápida para marcares o progresso.",
 qStart:"Quando queres começar a universidade?",qSchool:"Já terminaste o ensino secundário?",qEng:"Qual é o teu nível de inglês?",qUni:"Já escolheste curso e universidades?",qMoney:"Já tens um plano para financiar os estudos?",
 oSchool:[["done","Sim, já terminei"],["now","Estou no último ano"],["no","Ainda não"]],
 oEng:[["test","Tenho IELTS / TOEFL / PTE"],["adv","Avançado, sem teste"],["mid","Intermédio"],["low","Básico"]],
@@ -421,7 +487,7 @@ pathNote:"As datas são indicativas. Confirma sempre os prazos oficiais da unive
 progress:"Progresso",tight:"O teu prazo é apertado. Pode valer a pena considerar uma data de início mais tarde.",past:"Escolhe uma data de início no futuro.",
 fEng:"Vais precisar de prova de inglês. Reserva tempo para um curso e para o exame.",fFound:"Pode ser necessário um Foundation Year ou International Year One. Confirma com cada universidade.",fMoney:"Começa o planeamento financeiro cedo. Usa o Budget Planner abaixo.",
 steps:[["Avaliar o teu perfil académico",0],["Melhorar o inglês e marcar o exame",0,"eng"],["Escolher o curso",1,"uni"],["Selecionar universidades",1,"uni"],["Preparar documentos e traduções",2],["Procurar bolsas e financiamento",2],["Enviar candidaturas",3],["Receber e avaliar ofertas",5],["Preparar o processo de visto",7],["Procurar alojamento",8],["Planear a viagem",9],["Preparar a chegada",10],["Começar a universidade e integrar-te",11]],
-budH:"Budget Planner",budP:"Coloca os teus próprios valores e vê o custo total do curso. Não inventamos preços: usa os valores oficiais da tua universidade e cidade.",
+budH:"Budget Planner",budP:"A IA pesquisa os custos reais da tua cidade e preenche o orçamento. Depois podes ajustar qualquer valor.",
 cur:"Moeda",years:"Duração do curso (anos)",gOnce:"Custos únicos",gYear:"Por ano",gMonth:"Por mês (vida)",
 fields:{app:"Candidatura",dep:"Depósito universitário",visa:"Visto",ihs:"Seguro / taxa de saúde",flight:"Voos",emerg:"Fundo de emergência",tuition:"Propinas",books:"Material académico",rent:"Alojamento",food:"Alimentação",trans:"Transportes",phone:"Telemóvel e internet",pers:"Despesas pessoais"},
 saved:"Já poupado",monthsLeft:"Meses até começar",
@@ -435,7 +501,19 @@ valuesH:"Valores",values:["Acessibilidade","Educação","Transparência","Inova�
 wlH:"Pronto para encontrar o teu percurso?",wlP:"Estamos a construir algo para estudantes africanos. Deixa o teu email para saberes quando abrirmos.",wlPh:"o-teu@email.com",wlBtn:"Juntar-me",
 wlMsg:"Obrigado! A lista de espera ainda não está ligada nesta pré-visualização, por isso o teu email não foi guardado.",
 foot:"Startup em desenvolvimento. Orientação informativa, sem garantia de admissão.",legal:"Política de privacidade e termos: brevemente"},
-en:{aiP:"Ask anything about studying abroad, build your personal statement with a coach and get feedback on your CV.",tChat:"Assistant",tPs:"Personal statement",tCv:"CV review",chatPh:"Type your question...",send:"Send",
+en:{nProfile:"Profile",sAI:"AI research",
+pfH:"Your profile",pfP:"Fill it in once. Every tool uses this information to research the web for you. You can change any field later, here or inside each tool.",pfSave:"Save profile",pfGo:"See the tools",pfSaved:"Profile saved on this device.",pfEdit:"Edit profile",
+adjust:"Your details for this search",extraL:"Extra details for this search (optional)",extraPh:"E.g. I prefer universities with placements, I want to stay near London, I have 18 months to prepare...",
+searching:"Searching the web. This can take up to 1 minute",waitNote:"Each search uses the AI and checks official sources.",
+saveB:"Save",savedB:"Saved ✓",removeB:"Remove",official2:"Official site",
+fitL:{ambitious:"Ambitious",realistic:"Realistic",safer:"Safer",likely:"Likely",check:"Check eligibility"},
+lb:{city:"City",tuition:"Tuition",entry:"Entry",english:"English",foundation:"Foundation",scholarships:"Scholarships",funding:"Funding",eligibility:"Eligibility",deadline:"Deadline",provider:"Provider",duration:"Duration",cost:"Cost",type:"Type"},
+budFilled:"We filled in your budget with researched figures. You can edit any value.",parseErr:"The answer didn't come in the expected format. Here's the full text:",
+dbEy:"Your space",dbHi:"Welcome",dbHiN:"Welcome, {n}",dbNext:"Next steps",dbProf:"Profile",dbUnis:"Saved universities",dbSchol:"Saved scholarships",dbNote:"For now, everything is saved on this device only. In Phase 2, with login, you'll have it everywhere.",
+tU:"Saved universities",tS:"Saved scholarships",tP:"Pathway progress",tB:"Total budget",
+emptyU:"No saved universities yet.",emptyS:"No saved scholarships yet.",noProf:"Profile still empty.",
+nx:{prof:"Complete your profile",matcher:"Find universities in University Matcher",bolsas:"Look for scholarships in Scholarship Finder",orcamento:"Work out costs in Budget Planner",ingles:"Check your English preparation",percurso:"Build your month-by-month pathway",candidatura:"Prepare your application checklist"},
+aiP:"Ask anything about studying abroad, build your personal statement with a coach and get feedback on your CV.",tChat:"Assistant",tPs:"Personal statement",tCv:"CV review",chatPh:"Type your question...",send:"Send",
 hello:"Hi! I'm AFRIKANNE AI. I can help you choose a course and university, understand requirements, costs, scholarships and the application process. What would you like to know?",
 suggs:["Can I study in the UK with my Angolan qualifications?","What's the difference between a Foundation Year and International Year One?","How do I find scholarships for African students?","What is a CAS?"],
 psType:"What are you writing?",psTypes:[["ucas","Personal statement (UCAS)"],["ml","Motivation letter"]],psCourse:"Course",psUni:"University (optional)",psWhy:"Why did you choose this course?",psExp:"Relevant experience, projects or work",psGoal:"Your future goals",psDraft:"Your draft (if you have one)",psPlan:"Help me structure it",psRev:"Review my text",psEmpty:"Fill in what you can. The coach helps you organise your ideas and gives feedback on your text. It won't write it for you: it has to be yours.",
@@ -446,7 +524,7 @@ demoChat:"Once the AI is connected, I'll search official sources (GOV.UK, UCAS a
 demoPs:"#### Strengths\n- Here you'll see what already works in your text.\n#### What to improve\n- Specific suggestions based on what you wrote.\n#### Suggested structure\n1. Why this course\n2. Experiences that show it\n3. Future goals",
 demoCv:"#### Overall impression\nHere you'll get an honest review of your CV.\n#### Concrete improvements\n1. Most important first\n2. Then the rest",
 needInput:"Type or upload something first.",err:"Couldn't answer right now. Please try again.",sources:"Sources:",thinking:"Thinking",onlyPdf:"PDF only, up to 5 MB. For Word, save as PDF or paste the text.",nHome:"Home",nHow:"How it works",nTools:"Tools",nPath:"Pathway",nBudget:"Budget",nAbout:"About",
-getStarted:"Get started",tag:"Your pathway. Our mission.",h1a:"From Africa",h1b:"to the world.",ctaStory:"Our story",hand:"Big dreams. Real plans.",
+getStarted:"My profile",tag:"Your pathway. Our mission.",h1a:"From Africa",h1b:"to the world.",ctaStory:"Our story",hand:"Big dreams. Real plans.",
 whyEy:"More than information",whyH:"Why",whyP:"We're not just a platform. We're your partner at every step: from your first question to your future career.",ourMission:"Our mission",
 pillars:[["cap","Personalised pathways","Tailored to your profile, goals and budget."],["shield","Verified information","Always linked to official sources."],["spark","AI-powered advisor","Answers and guidance whenever you need them."],["people","African community","Students, ambassadors and mentors like you."]],
 howEy:"How it works",howA:"Your journey,",howB:"step by step.",howP:"Tell us about yourself and we'll turn it into a clear, personalised plan.",startNow:"Start now",
@@ -457,9 +535,9 @@ ctaPath:"Build my pathway",ctaWait:"Join the waitlist",from:"From",to:"To",pPass
 probH:"Studying abroad shouldn't feel like a maze.",probP:"The information exists, but it's scattered across agencies, websites and social media. This is what holds students back most.",
 probs:["Not knowing where to start","Unclear entry requirements","Scholarships that are hard to find","Real costs nobody explains","Confusing visas and documents","Arriving without knowing anyone"],
 toolsH:"One journey, ten tools.",toolsP:"Each tool solves one real problem. We say clearly what works today, what's in development and what's planned.",
-sLive:"Available (test version)",sDev:"In development",sPlan:"Planned",tryIt:"Try it",
-tools:[["University Matcher","Universities and courses that fit your grades, English and budget.","dev"],["AFRIKANNE AI","Assistant, personal statement coach and CV review.","live","#ia"],["Build My Pathway","Your step-by-step plan, with deadlines and progress.","live","#percurso"],["Scholarship Finder","Scholarships filtered by nationality, subject and deadline.","plan"],["Budget Planner","What it really costs to study and live abroad.","live","#orcamento"],["Student Dashboard","Everything you saved and your next steps in one place.","plan"],["Application Guidance","Documents, personal statement and deadlines, organised.","plan"],["English & Foundation","IELTS, Foundation Year, International Year One and Pre-Master's.","plan"],["Student Life","Housing, transport, banking and culture in your new country.","plan"],["Community","Students, mentors and ambassadors who've done it before.","plan"]],
-pathH:"Build My Pathway",pathP:"Answer five questions and get a month-by-month plan. Tick off each step as you go.",
+sLive:"Available",sDev:"In development",sPlan:"Planned",tryIt:"Try it",
+tools:[["University Matcher","The AI researches universities and courses for your profile, with official fees and requirements.","live","#matcher"],["AFRIKANNE AI","Assistant, personal statement coach and CV review.","live","#ia"],["Build My Pathway","Your month-by-month plan, with real deadlines researched by the AI.","live","#percurso"],["Scholarship Finder","The AI finds scholarships that match your profile.","live","#bolsas"],["Budget Planner","The AI researches tuition, rent, food, transport and phone costs.","live","#orcamento"],["Student Dashboard","Everything you saved and your next steps in one place.","live","#dashboard"],["Application Guidance","Application process and document checklist for your case.","live","#candidatura"],["English & Foundation","Tests, English courses and preparatory programmes for your level.","live","#ingles"],["Student Life","A practical guide to your city: housing, transport, banking, health, work.","live","#vida"],["Community","Students, mentors and ambassadors who've done it before.","plan"]],
+pathH:"Build My Pathway",pathP:"The AI builds a month-by-month plan with real deadlines. Below there's also a quick checklist to track your progress.",
 qStart:"When do you want to start university?",qSchool:"Have you finished secondary school?",qEng:"What's your English level?",qUni:"Have you chosen a course and universities?",qMoney:"Do you have a plan to fund your studies?",
 oSchool:[["done","Yes, I've finished"],["now","I'm in my final year"],["no","Not yet"]],
 oEng:[["test","I have IELTS / TOEFL / PTE"],["adv","Advanced, no test yet"],["mid","Intermediate"],["low","Basic"]],
@@ -468,7 +546,7 @@ pathNote:"Dates are a guide. Always check the official university, UCAS and visa
 progress:"Progress",tight:"Your timeline is tight. A later start date may be worth considering.",past:"Pick a start date in the future.",
 fEng:"You'll need proof of English. Leave time for a course and the test.",fFound:"You may need a Foundation Year or International Year One. Check with each university.",fMoney:"Start financial planning early. Use the Budget Planner below.",
 steps:[["Assess your academic profile",0],["Improve your English and book the test",0,"eng"],["Choose your course",1,"uni"],["Shortlist universities",1,"uni"],["Prepare documents and translations",2],["Search for scholarships and funding",2],["Submit applications",3],["Receive and compare offers",5],["Prepare your visa application",7],["Find accommodation",8],["Plan your travel",9],["Get ready to arrive",10],["Start university and settle in",11]],
-budH:"Budget Planner",budP:"Enter your own figures and see the full cost of your course. We don't invent prices: use the official figures for your university and city.",
+budH:"Budget Planner",budP:"The AI researches real costs for your city and fills in your budget. Then you can adjust any value.",
 cur:"Currency",years:"Course length (years)",gOnce:"One-off costs",gYear:"Per year",gMonth:"Per month (living)",
 fields:{app:"Application fee",dep:"University deposit",visa:"Visa",ihs:"Health insurance / surcharge",flight:"Flights",emerg:"Emergency fund",tuition:"Tuition fees",books:"Study materials",rent:"Accommodation",food:"Food",trans:"Transport",phone:"Phone and internet",pers:"Personal spending"},
 saved:"Already saved",monthsLeft:"Months until you start",
@@ -488,7 +566,7 @@ try{const s=localStorage.getItem("afk-lang");if(s==="en"||s==="pt")L=s}catch(e){
 const t=k=>T[L][k];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const state={done:{}};
+let state={done:{}};try{state.done=JSON.parse(localStorage.getItem("afk-path"))||{}}catch(e){}
 const IC={cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/>',plane:'<path d="M3 13l18-7-7 18-2-8z"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'};
 const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 
@@ -497,7 +575,7 @@ function opts(sel,list){const v=sel.value;sel.innerHTML=list.map(([k,l])=>`<opti
 
 /* Budget */
 const BF={once:["app","dep","visa","ihs","flight","emerg"],year:["tuition","books"],month:["rent","food","trans","phone","pers"]};
-const bvals={};
+let bvals={};try{bvals=JSON.parse(localStorage.getItem("afk-bud"))||{}}catch(e){}
 function buildBudget(){
   const f=$("bform");
   const grp=(key,list)=>`<fieldset><legend>${esc(t(key))}</legend><div class="row2">${list.map(k=>`<div><label for="b-${k}">${esc(t("fields")[k])}</label><input id="b-${k}" type="number" min="0" inputmode="decimal" placeholder="0" value="${bvals[k]??""}"></div>`).join("")}</div></fieldset>`;
@@ -517,7 +595,7 @@ function calcBudget(){
   const yrs=Math.max(1,num("byears")||1);bvals.years=$("byears").value;
   bvals.saved=$("bsaved").value;bvals.months=$("bmonths").value;
   const total=once+year*yrs;
-  $("btotal").textContent=fmt(total);
+  $("btotal").textContent=fmt(total);try{localStorage.setItem("afk-bud",JSON.stringify(bvals))}catch(e){}
   $("bsums").innerHTML=[[t("sYear"),year],[t("sMonth"),month],[t("sOnce"),once]].map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(fmt(v))}</b></div>`).join("");
   const need=once+year-num("bsaved"),m=num("bmonths");
   $("bsave").innerHTML=(m&&need>0)?`<p class="flag">${esc(t("needSave").replace("{x}",fmt(need/m)))}</p>`:"";
@@ -558,6 +636,7 @@ function setPct(){
 
 function render(){
   document.documentElement.lang=L;
+  if(typeof genPages==="function")genPages();
   document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
   document.querySelectorAll("[data-ph]").forEach(el=>{el.placeholder=t(el.dataset.ph)});
   $("lpt").setAttribute("aria-pressed",L==="pt");$("len").setAttribute("aria-pressed",L==="en");
@@ -572,12 +651,12 @@ function render(){
   if(typeof renderAI==="function"&&$("chatlog"))renderAI();
   if($("wlmsg").textContent)$("wlmsg").textContent=t("wlMsg");
 }
-function setLang(l){L=l;try{localStorage.setItem("afk-lang",l)}catch(e){}render()}
+function setLang(l){L=l;try{localStorage.setItem("afk-lang",l)}catch(e){}render();route()}
 $("lpt").addEventListener("click",()=>setLang("pt"));
 $("len").addEventListener("click",()=>setLang("en"));
 $("pform").addEventListener("input",()=>{state.done={};buildPath()});
 $("pform").addEventListener("submit",e=>e.preventDefault());
-$("plist").addEventListener("change",e=>{const n=e.target.dataset.n;if(n==null)return;state.done[n]=e.target.checked;e.target.closest("li").classList.toggle("done",e.target.checked);setPct()});
+$("plist").addEventListener("change",e=>{const n=e.target.dataset.n;if(n==null)return;state.done[n]=e.target.checked;try{localStorage.setItem("afk-path",JSON.stringify(state.done))}catch(er){}e.target.closest("li").classList.toggle("done",e.target.checked);setPct()});
 $("bform").addEventListener("input",calcBudget);
 $("bform").addEventListener("submit",e=>e.preventDefault());
 $("wlform").addEventListener("submit",e=>{e.preventDefault();$("wlmsg").textContent=t("wlMsg")});
@@ -589,10 +668,11 @@ const SUPABASE_ANON_KEY="sb_publishable_ahpWO-VSoo-ei0R_tP-Zkw_B1ye7CUA";
 const AI_URL=SUPABASE_URL?SUPABASE_URL+"/functions/v1/afrikanne-ai":"";
 function md(src){
   const lines=esc(src).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n");let out="",list="";
-  const close=()=>{if(list){out+=`</${list}>`;list=""}};
+  const close=()=>{if(list){out+=`</${list.split(" ")[0]}>`;list=""}};
   for(const l of lines){
     let m;
     if(m=l.match(/^#{1,6}\s+(.*)/)){close();out+=`<h4>${m[1]}</h4>`}
+    else if(m=l.match(/^\s*[-*]\s+\[( |x|X)\]\s+(.*)/)){if(list!=="ul class=\"chk\""){close();out+='<ul class="chk">';list='ul class="chk"'}out+=`<li><input type="checkbox"${m[1]!==" "?" checked":""}><span>${m[2]}</span></li>`}
     else if(m=l.match(/^\s*[-*]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+=`<li>${m[1]}</li>`}
     else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+=`<li>${m[1]}</li>`}
     else if(l.trim()){close();out+=`<p>${l}</p>`}
@@ -616,7 +696,7 @@ let busy=false;
 async function ask(q){
   q=q.trim();if(!q||busy)return;busy=true;
   chat.push({role:"user",content:q});drawChat(true);$("chatin").value="";
-  try{const d=await callAI({mode:"chat",messages:chat.map(m=>({role:m.role,content:m.content}))});chat.push({role:"assistant",content:d.text,sources:d.sources,demo:d.demo})}
+  try{const d=await callAI({mode:"chat",profile:(typeof profileText==="function"&&hasProf())?profileText():"",messages:chat.map(m=>({role:m.role,content:m.content}))});chat.push({role:"assistant",content:d.text,sources:d.sources,demo:d.demo})}
   catch(e){chat.push({role:"assistant",content:t("err")})}
   busy=false;drawChat(false);
 }
@@ -652,11 +732,165 @@ function renderAI(){
   $("aiStatus").textContent=AI_URL?t("aiLive"):t("aiDemo");
   opts($("pstype"),t("psTypes"));drawChat(false);
 }
-const PAGES=["inicio","como-funciona","ferramentas","ia","percurso","orcamento","sobre","comecar"];
+
+/* ===== PROFILE + AI RESEARCH TOOLS ===== */
+const PF=[
+["name","text",["Nome (opcional)","Name (optional)"]],
+["country","text",["País de origem","Country of origin"],null,"Angola"],
+["level","select",["Nível que queres estudar","Level you want to study"],[["bachelor",["Licenciatura (Bachelor)","Undergraduate (Bachelor)"]],["foundation",["Foundation / ano preparatório","Foundation / preparatory year"]],["master",["Mestrado","Master's"]],["english",["Curso de inglês","English course"]]]],
+["subject","text",["Área ou curso","Subject or course"],null,["Ex.: Economia","E.g. Economics"]],
+["qual","text",["Qualificações atuais","Current qualifications"],null,["Ex.: Ensino secundário angolano (12.ª classe)","E.g. Angolan secondary school (12th grade)"]],
+["grades","text",["Média ou notas","Grades or average"],null,["Ex.: 16/20","E.g. 16/20"]],
+["eng","select",["Nível de inglês","English level"],[["mid",["Intermédio","Intermediate"]],["adv",["Avançado","Advanced"]],["low",["Básico","Basic"]],["test",["Tenho IELTS / TOEFL / PTE","I have IELTS / TOEFL / PTE"]]]],
+["engscore","text",["Resultado do teste (se tiveres)","Test score (if any)"],null,["Ex.: IELTS 6.5","E.g. IELTS 6.5"]],
+["dest","select",["País de destino","Destination country"],[["UK",["Reino Unido","United Kingdom"]],["PT",["Portugal","Portugal"]],["NL",["Países Baixos","Netherlands"]],["FR",["França","France"]],["DE",["Alemanha","Germany"]],["IE",["Irlanda","Ireland"]],["CA",["Canadá","Canada"]],["US",["Estados Unidos","United States"]]]],
+["city","text",["Cidade preferida (opcional)","Preferred city (optional)"],null,["Ex.: Londres","E.g. London"]],
+["budget","number",["Orçamento por ano (propinas + vida)","Budget per year (tuition + living)"],null,"25000"],
+["cur","select",["Moeda do orçamento","Budget currency"],[["GBP",["GBP £","GBP £"]],["EUR",["EUR €","EUR €"]],["USD",["USD $","USD $"]],["AOA",["AOA Kz","AOA Kz"]]]],
+["acc","select",["Tipo de alojamento","Accommodation type"],[["halls",["Residência universitária","University halls"]],["shared",["Quarto em casa partilhada","Room in a shared house"]],["studio",["Estúdio","Studio flat"]]]],
+["start","month",["Quando queres começar","When you want to start"]],
+["fund","select",["Precisas de bolsa?","Do you need a scholarship?"],[["partial",["Sim, parcial","Yes, partial"]],["full",["Sim, total","Yes, full"]],["no",["Não","No"]]]],
+["extra","textarea",["Conquistas, atividades, experiência (opcional)","Achievements, activities, experience (optional)"],null,["Ex.: certificados, estágios, voluntariado, prémios","E.g. certificates, internships, volunteering, awards"]]
+];
+const li=()=>L==="en"?1:0;
+const load=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const prof=load("afk-profile",{});
+const saved=load("afk-saved",{unis:[],schol:[]});
+const lastRes=load("afk-res",{});
+function fieldHtml(f,pre){
+  const [k,type,lab,op,ph]=f;const id=pre+k;const v=prof[k]??"";
+  const p=ph?(Array.isArray(ph)?ph[li()]:ph):"";
+  let inp;
+  if(type==="select")inp=`<select id="${id}" data-f="${k}">${op.map(([ov,ol])=>`<option value="${ov}"${ov===v?" selected":""}>${esc(ol[li()])}</option>`).join("")}</select>`;
+  else if(type==="textarea")inp=`<textarea id="${id}" data-f="${k}" rows="3" placeholder="${esc(p)}">${esc(v)}</textarea>`;
+  else inp=`<input id="${id}" data-f="${k}" type="${type}" placeholder="${esc(p)}" value="${esc(v)}">`;
+  return `<div class="${type==="textarea"?"wide":""}"><label for="${id}">${esc(lab[li()])}</label>${inp}</div>`;
+}
+function readProf(root){root.querySelectorAll("[data-f]").forEach(el=>{prof[el.dataset.f]=el.value.trim()});store("afk-profile",prof)}
+function hasProf(){return !!(prof.subject||prof.qual||prof.country)}
+function profileText(extra){
+  const lines=PF.map(([k,type,lab,op])=>{let v=prof[k];if(!v)return null;if(op){const o=op.find(x=>x[0]===v);if(o)v=o[1][1]}return `${lab[1]}: ${v}`}).filter(Boolean);
+  if(!prof.dest)lines.push("Destination country: United Kingdom");
+  if(extra)lines.push("Extra details for this search: "+extra);
+  return lines.join("\n");
+}
+const TOOLS={
+ matcher:{page:"matcher",f:["subject","level","grades","eng","dest","city","budget","cur"],h:"University Matcher",pt:["A IA pesquisa universidades e cursos que combinam com o teu perfil, com propinas, requisitos e links oficiais.","Encontrar universidades"],en:["The AI researches universities and courses that fit your profile, with fees, requirements and official links.","Find universities"],kind:"json"},
+ scholarships:{page:"bolsas",f:["country","level","subject","grades","dest","fund"],h:"Scholarship Finder",pt:["A IA procura bolsas, financiamentos e apoios que combinam com o teu perfil, com prazos e links oficiais.","Procurar bolsas"],en:["The AI looks for scholarships, grants and funding that match your profile, with deadlines and official links.","Find scholarships"],kind:"json"},
+ english:{page:"ingles",f:["eng","engscore","level","qual","dest"],h:"English & Foundation",pt:["A IA avalia o teu nível e pesquisa testes, cursos de inglês e programas preparatórios adequados.","Ver o meu caminho"],en:["The AI looks at your level and researches suitable tests, English courses and preparatory programmes.","See my route"],kind:"json"},
+ life:{page:"vida",f:["dest","city","acc"],h:"Student Life",pt:["Um guia prático da tua cidade: alojamento, transporte, banco, telemóvel, saúde, trabalho e cultura.","Criar o meu guia"],en:["A practical guide to your city: housing, transport, banking, phone, healthcare, work and culture.","Create my guide"],kind:"md"},
+ apply:{page:"candidatura",f:["dest","level","country","qual","start"],h:"Application Guidance",pt:["O processo de candidatura explicado para o teu caso, com prazos e checklist de documentos.","Preparar a minha candidatura"],en:["The application process explained for your case, with deadlines and a document checklist.","Prepare my application"],kind:"md"},
+ pathway:{page:"percurso",f:["start","dest","level","eng"],btn:["Criar plano real com IA","Build a real plan with AI"],kind:"md"},
+ budget:{page:"orcamento",f:["dest","city","acc","level","subject"],btn:["Pesquisar custos com IA","Research costs with AI"],kind:"budget"}
+};
+function aiboxHtml(mode){
+  const T=TOOLS[mode];const btn=T.btn?T.btn[li()]:T[L][1];
+  return `<details${hasProf()?"":" open"}><summary>${esc(t("adjust"))}</summary><div class="pfgrid">${T.f.map(k=>fieldHtml(PF.find(x=>x[0]===k),`tf-${mode}-`)).join("")}</div></details>
+  <label for="tx-${mode}">${esc(t("extraL"))}</label><textarea id="tx-${mode}" rows="2" placeholder="${esc(t("extraPh"))}"></textarea>
+  <div class="go"><button class="btn gold" type="button" data-run="${mode}">${esc(btn)} →</button><small>${esc(t("waitNote"))}</small></div>
+  <div class="aiout" id="out-${mode}"></div>`;
+}
+function genPages(){
+  $("gen").innerHTML=Object.entries(TOOLS).filter(([m,T])=>T.h).map(([m,T])=>`<main class="page" data-p="${T.page}" hidden><section class="band"><div class="wrap">
+  <span class="badge s-live">${esc(t("sAI"))}</span><h2 style="margin-top:12px">${esc(T.h)}</h2><p class="lead">${esc(T[L][0])}</p>
+  <div class="aibox" data-mode="${m}"></div><p class="note" data-i="aiDisc">${esc(t("aiDisc"))}</p></div></section></main>`).join("");
+  document.querySelectorAll(".aibox").forEach(b=>{const m=b.dataset.mode;const x=$("tx-"+m);const keep=x?x.value:"";b.innerHTML=aiboxHtml(m);$("tx-"+m).value=keep;if(lastRes[m])showRes(m,lastRes[m])});
+  $("pfgrid").innerHTML=PF.map(f=>fieldHtml(f,"pf-")).join("");
+}
+function syncFields(){document.querySelectorAll("[data-f]").forEach(el=>{const v=prof[el.dataset.f];if(v!=null&&document.activeElement!==el)el.value=v})}
+function extractJSON(txt){
+  const m=txt.match(/```json\s*([\s\S]*?)```/);let raw=m?m[1]:null;
+  if(!raw){const a=txt.indexOf("{"),b=txt.lastIndexOf("}");if(a>=0&&b>a)raw=txt.slice(a,b+1)}
+  try{return JSON.parse(raw)}catch(e){return null}
+}
+const isUrl=u=>/^https?:\/\//.test(u||"");
+function facts(o,keys){return `<dl class="facts">${keys.filter(k=>o[k]).map(k=>`<div><dt>${esc(t("lb")[k])}</dt><dd>${esc(o[k])}</dd></div>`).join("")}</dl>`}
+function card(kind,o,idx,inSaved){
+  const fit=o.fit&&t("fitL")[o.fit]?`<span class="badge f-${esc(o.fit)}">${esc(t("fitL")[o.fit])}</span>`:"";
+  const list=kind==="unis"?saved.unis:saved.schol;const key=o.url||o.name||o.university;
+  const isS=list.some(x=>(x.url||x.name||x.university)===key);
+  let body="";
+  if(kind==="unis")body=`<h3>${esc(o.university)}</h3><p class="sub">${esc(o.course||"")}</p>${facts(o,["city","tuition","entry","english","foundation","scholarships"])}`;
+  else if(kind==="schol")body=`<h3>${esc(o.name)}</h3><p class="sub">${esc(o.provider||"")}</p>${facts(o,["funding","eligibility","deadline"])}`;
+  else body=`<h3>${esc(o.name)}</h3><p class="sub">${esc([o.type,o.provider].filter(Boolean).join(" · "))}</p>${facts(o,["duration","cost","entry"])}`;
+  const link=isUrl(o.url)?`<a class="btn" href="${esc(o.url)}" target="_blank" rel="noopener">${esc(t("official2"))} ↗</a>`:"";
+  const sv=kind==="eng"?"":inSaved?`<button class="btn" type="button" data-rm="${kind}" data-i2="${idx}">${esc(t("removeB"))}</button>`:`<button class="btn${isS?"":" gold"}" type="button" data-save="${kind}" data-i2="${idx}"${isS?" disabled":""}>${esc(isS?t("savedB"):t("saveB"))}</button>`;
+  return `<div class="rcard">${fit}${body}<div class="acts">${link}${sv}</div></div>`;
+}
+function showRes(mode,res){
+  const out=$("out-"+mode);if(!out)return;
+  const T=TOOLS[mode];let html="";
+  if(T.kind==="md")html=md(res.text);
+  else{
+    const j=extractJSON(res.text);
+    if(!j)html=`<p class="flag">${esc(t("parseErr"))}</p>`+md(res.text);
+    else if(mode==="budget"){html=`<p class="notes">${esc(t("budFilled"))}${j.city?" ("+esc(j.city)+")":""}</p>`+(j.notes?`<p class="notes">${esc(j.notes)}</p>`:"")}
+    else{
+      const kind=mode==="matcher"?"unis":mode==="scholarships"?"schol":"eng";
+      res.items=j.results||[];
+      html=(j.recommendation?`<p class="notes">${esc(j.recommendation)}</p>`:"")+`<div class="rcards">${res.items.map((o,i)=>card(kind,o,i)).join("")}</div>`+(j.notes?`<p class="notes">${esc(j.notes)}</p>`:"");
+    }
+  }
+  out.innerHTML=html+srcHtml(res.sources);
+}
+function applyBudget(text){
+  const j=extractJSON(text);if(!j)return;
+  const put=(o)=>{for(const k in (o||{}))if(typeof o[k]==="number")bvals[k]=String(Math.round(o[k]))};
+  put(j.monthly);put(j.yearly);put(j.once);
+  if(["GBP","EUR","USD","AOA"].includes(j.currency))bvals.cur=j.currency;
+  if(prof.level==="master")bvals.years=bvals.years||1;
+  buildBudget();
+}
+async function runResearch(mode){
+  const box=document.querySelector(`.aibox[data-mode="${mode}"]`);readProf(box);syncFields();
+  const out=$("out-"+mode);const extra=$("tx-"+mode).value.trim();
+  const btn=box.querySelector("[data-run]");btn.disabled=true;
+  out.innerHTML=`<p class="notes"><span class="dots">${esc(t("searching"))}</span></p>`;
+  const dt=box.querySelector("details");if(dt)dt.open=false;out.scrollIntoView({behavior:"smooth",block:"start"});
+  try{
+    const d=await callAI({mode,profile:profileText(extra),text:extra||"Please do the research for my profile."});
+    lastRes[mode]={text:d.text,sources:d.sources};store("afk-res",lastRes);
+    if(mode==="budget")applyBudget(d.text);
+    showRes(mode,lastRes[mode]);
+  }catch(e){out.innerHTML=`<p class="flag">${esc(t("err"))}</p>`}
+  btn.disabled=false;
+}
+document.addEventListener("click",e=>{
+  const r=e.target.closest("[data-run]");if(r){runResearch(r.dataset.run);return}
+  const sv=e.target.closest("[data-save]");
+  if(sv){const kind=sv.dataset.save;const mode=kind==="unis"?"matcher":"scholarships";const it=(lastRes[mode]&&lastRes[mode].items||[])[+sv.dataset.i2];if(!it)return;saved[kind].push(it);store("afk-saved",saved);sv.textContent=t("savedB");sv.disabled=true;sv.classList.remove("gold");return}
+  const rm=e.target.closest("[data-rm]");
+  if(rm){saved[rm.dataset.rm].splice(+rm.dataset.i2,1);store("afk-saved",saved);drawDash();}
+});
+document.addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.f&&!el.closest("#pfform")){prof[el.dataset.f]=el.value.trim();store("afk-profile",prof)}});
+$("pfform").addEventListener("submit",e=>{e.preventDefault();readProf($("pfform"));$("pfmsg").textContent=t("pfSaved");syncFields()});
+function drawDash(){
+  $("dbH").textContent=prof.name?t("dbHiN").replace("{n}",prof.name):t("dbHi");
+  const pth=load("afk-path",{});const boxes=Object.values(pth).filter(Boolean).length;const total=t("steps").length;
+  let btxt="–";try{btxt=$("btotal").textContent}catch(e){}
+  $("dbtiles").innerHTML=[[saved.unis.length,t("tU")],[saved.schol.length,t("tS")],[Math.round(boxes/total*100)+"%",t("tP")],[btxt,t("tB")]].map(([b,l])=>`<div><b>${esc(b)}</b><small>${esc(l)}</small></div>`).join("");
+  const nx=t("nx");const steps=[];
+  if(!hasProf())steps.push(["perfil",nx.prof]);
+  if(!saved.unis.length)steps.push(["matcher",nx.matcher]);
+  if(!saved.schol.length)steps.push(["bolsas",nx.bolsas]);
+  if(!lastRes.budget)steps.push(["orcamento",nx.orcamento]);
+  if(!lastRes.pathway)steps.push(["percurso",nx.percurso]);
+  if(!lastRes.english&&prof.eng!=="test")steps.push(["ingles",nx.ingles]);
+  if(!lastRes.apply)steps.push(["candidatura",nx.candidatura]);
+  $("dbnext").innerHTML=steps.slice(0,5).map(([h,l])=>`<li><a href="#${h}">${esc(l)} →</a></li>`).join("");
+  const pl=PF.filter(f=>prof[f[0]]&&f[1]!=="textarea").map(([k,ty,lab,op])=>{let v=prof[k];if(op){const o=op.find(x=>x[0]===v);if(o)v=o[1][li()]}return `<div><dt>${esc(lab[li()])}</dt><dd>${esc(v)}</dd></div>`}).join("");
+  $("dbprof").innerHTML=pl?`<dl class="facts">${pl}</dl>`:`<p class="note">${esc(t("noProf"))}</p>`;
+  $("dbunis").innerHTML=saved.unis.length?saved.unis.map((o,i)=>card("unis",o,i,true)).join(""):`<p class="note">${esc(t("emptyU"))}</p>`;
+  $("dbschol").innerHTML=saved.schol.length?saved.schol.map((o,i)=>card("schol",o,i,true)).join(""):`<p class="note">${esc(t("emptyS"))}</p>`;
+}
+const PAGES=["inicio","como-funciona","ferramentas","ia","perfil","matcher","bolsas","ingles","vida","candidatura","dashboard","percurso","orcamento","sobre","comecar"];
 function route(){
   let h=location.hash.slice(1);if(!PAGES.includes(h))h="inicio";
   document.querySelectorAll(".page").forEach(p=>{p.hidden=p.dataset.p!==h});
   document.querySelectorAll(".links a").forEach(a=>{if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  if(h==="dashboard")drawDash();
+  syncFields();
   window.scrollTo(0,0);
 }
 window.addEventListener("hashchange",route);
