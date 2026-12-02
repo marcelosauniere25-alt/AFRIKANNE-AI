@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AFRIKANNE</title>
+<meta name="description" content="AFRIKANNE: From Africa to the World. A plataforma para estudantes africanos que querem estudar no estrangeiro.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: young, confident, premium, warm; never pity
+   IDEA: the student journey as a boarding pass, framed by kente-like geometry
+   PICTURE: boarding pass and skyline in the hero; pattern strips between bands
+   COLOUR and TYPE: cream ground, marigold, deep red, near-black; Lora 700 + Inter (from the founder's reference)
+   LAYOUT: cream hero, pattern strip, pillars row, dark steps band, tools, two live tools, gold CTA band */
+:root{color-scheme:light;--bg:#fbf5ea;--paper:#fffaf1;--ink:#1a1410;--mute:#5e544a;--gold:#f2a51a;--red:#a11d2b;--green:#1f6b3a;--line:#eadfcd;--card:#fffdf8;--soft:#fdecc8;--blue:#a11d2b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lora,Georgia,serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(42px,6.4vw,72px)}
+h2{font-size:clamp(32px,4.2vw,48px)}
+h3{font-size:19px;font-family:Inter,sans-serif;font-weight:600;line-height:1.3}
+h1 em,h2 em{font-style:normal;color:var(--gold)}
+h2 .r{color:var(--red)}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mute)}
+.eyebrow{display:block;color:var(--red);font-size:13px;font-weight:700;margin-bottom:12px}
+.kente{height:30px;background:repeating-linear-gradient(45deg,transparent 0 9px,rgba(255,255,255,.28) 9px 12px),repeating-linear-gradient(90deg,var(--red) 0 34px,var(--gold) 34px 68px,var(--green) 68px 102px,var(--ink) 102px 136px,var(--gold) 136px 170px)}
+.kv{position:absolute;top:0;bottom:0;width:16px;background:repeating-linear-gradient(-45deg,transparent 0 8px,rgba(255,255,255,.3) 8px 11px),repeating-linear-gradient(180deg,var(--red) 0 30px,var(--gold) 30px 60px,var(--green) 60px 90px,var(--ink) 90px 120px)}
+.page{min-height:calc(100vh - 150px);animation:fade .35s ease}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.hero{min-height:calc(100vh - 110px);display:grid;align-items:center}
+.links a[aria-current=page]{color:var(--red);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 18px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);font:600 15px Inter;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+textarea{width:100%;font:16px/1.5 Inter;padding:11px 12px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink);resize:vertical}
+.chat{display:flex;flex-direction:column;gap:14px;height:min(62vh,560px)}
+.chatlog{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:12px;padding-right:4px}
+.msg{max-width:min(80%,640px);padding:12px 16px;border-radius:18px;line-height:1.55}
+.msg.u{align-self:flex-end;background:var(--ink);color:#fff;border-bottom-right-radius:6px}
+.msg.a{align-self:flex-start;background:var(--soft);border-bottom-left-radius:6px}
+.msg p,.out p{margin:0 0 .6em}.msg ul,.out ul,.msg ol,.out ol{margin:0 0 .6em;padding-left:1.2em}
+.out h4,.msg h4{font:700 17px Lora,serif;margin:.8em 0 .3em}
+.src{font-size:13px;margin-top:6px}.src a{color:var(--red)}
+.sugg{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+.sugg button{flex:none;border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font:14px Inter;cursor:pointer;color:var(--ink)}
+.chatform{display:flex;gap:10px;align-items:flex-end}
+.chatform textarea{flex:1}
+.demo{font-size:13px;font-weight:600;color:var(--red);display:block;margin-bottom:6px}
+.dots::after{content:"...";animation:blink 1s steps(4) infinite}
+@keyframes blink{0%{content:""}33%{content:"."}66%{content:".."}}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:rgba(251,245,234,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;padding:12px max(5vw,16px);flex-wrap:wrap}
+.logo{text-decoration:none;margin-right:auto;line-height:1.1}
+.logo b{display:block;font:700 26px Lora,serif;letter-spacing:.02em}
+.logo b i{font-style:normal;color:var(--gold)}
+.logo small{font-size:12px;color:var(--mute)}
+.links{display:flex;gap:22px;flex-wrap:wrap}
+.links a{text-decoration:none;font-weight:500;font-size:15px}
+.links a:hover{color:var(--red)}
+.lang{display:flex;border:1.5px solid var(--ink);border-radius:999px;overflow:hidden}
+.lang button{border:0;background:none;color:var(--ink);font:600 14px Inter;padding:6px 12px;cursor:pointer;min-height:36px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.btn{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Inter;border:1.5px solid currentColor;background:none;color:inherit;cursor:pointer;text-decoration:none}
+.btn.gold{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.btn.dark{background:var(--ink);border-color:var(--ink);color:#fff}
+.btn.outr{color:var(--red)}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+/* hero */
+.hero{position:relative;background:radial-gradient(circle at 78% 40%,#fde2a6 0,transparent 55%),var(--bg)}
+.hero .kv{left:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero p{font-size:17px}
+.ctas{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.scene{position:relative;padding:20px 0 40px}
+.sky{position:absolute;right:0;bottom:0;width:78%;opacity:.9}
+.pass{position:relative;background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 30px 60px -22px rgba(90,50,0,.45);display:grid;grid-template-columns:minmax(0,1fr) 110px;overflow:hidden;transform:rotate(-3deg);max-width:520px}
+.pass .main{padding:24px}
+.pass .stub{border-left:2px dashed var(--line);padding:24px 14px;background:var(--soft);display:flex;flex-direction:column;justify-content:space-between}
+.pass small{display:block;font-size:13px;color:var(--mute)}
+.pass .route{display:flex;align-items:center;gap:14px;margin:12px 0 18px}
+.pass .code{font:700 clamp(36px,5vw,56px)/1 Lora,serif}
+.pass .plane{flex:1;height:2px;background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 14px);position:relative}
+.pass .plane svg{position:absolute;right:-4px;top:-11px}
+.pass .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pass b{font:700 16px Inter}
+.bars{height:54px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 5px,var(--ink) 5px 6px,transparent 6px 10px)}
+.stamp{position:absolute;right:6%;bottom:-6px;background:rgba(251,245,234,.6);width:104px;height:104px;border:3px solid var(--red);border-radius:50%;color:var(--red);display:grid;place-items:center;text-align:center;font:700 12px/1.2 Lora,serif;transform:rotate(14deg);opacity:.85;padding:10px}
+.note-hand{position:absolute;left:4%;bottom:0;font:italic 600 17px Lora,serif;color:var(--ink);transform:rotate(-6deg)}
+/* pillars */
+.why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:clamp(24px,4vw,56px);align-items:start}
+.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.pillars div{padding:4px 20px;border-left:1px solid var(--line);text-align:center}
+.pillars p{font-size:14px;color:var(--mute);margin:0 auto}
+.ic{width:64px;height:64px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:0 auto 14px;color:var(--red)}
+.ic svg,.stepic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.more{color:var(--red);font-weight:600;text-decoration:none}
+/* steps */
+.dark{position:relative;background:linear-gradient(100deg,#15100c 35%,#3a2614 100%);color:#f6efe3;overflow:hidden}
+.dark .lead{color:#d6cab9}
+.dark .eyebrow{color:var(--gold)}
+.dark .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.skyd{position:absolute;right:0;top:0;width:65%;opacity:.22}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.steps li{text-align:center;font-size:14px;color:#d6cab9}
+.steps b{display:block;color:#fff;font-size:16px;margin-bottom:2px}
+.stepic{width:68px;height:68px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;margin:0 auto 12px;color:var(--gold)}
+/* tools */
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:28px}
+.tool{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;display:flex;flex-direction:column;gap:8px;box-shadow:0 10px 24px -18px rgba(90,50,0,.4)}
+.tool p{color:var(--mute);margin:0;font-size:15px}
+.badge{align-self:flex-start;font-size:13px;font-weight:600;padding:3px 11px;border-radius:999px}
+.s-live{background:var(--red);color:#fff}.s-dev{background:var(--gold);color:var(--ink)}.s-plan{background:var(--line);color:var(--ink)}
+.tool a{font-weight:600;color:var(--red);margin-top:auto}
+/* app panels */
+.app{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:28px;margin-top:28px;align-items:start}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:24px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input,select{width:100%;font:16px Inter;padding:11px 12px;min-height:46px;border-radius:12px;border:1.5px solid var(--line);background:#fff;color:var(--ink)}
+.row2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.note{font-size:14px;color:var(--mute);margin-top:12px}
+.timeline{list-style:none;margin:0;padding:0}
+.timeline li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.when{font:700 15px Lora,serif;white-space:nowrap;color:var(--red)}
+.timeline label{margin:0;display:flex;gap:10px;align-items:flex-start;font-weight:500;cursor:pointer}
+.timeline input{width:22px;min-height:22px;height:22px;flex:none;accent-color:var(--red);margin-top:2px}
+.timeline .done span{text-decoration:line-through;color:var(--mute)}
+.flag{background:var(--soft);border-radius:12px;padding:12px 14px;margin:0 0 10px;font-size:15px}
+.meter{height:12px;background:var(--line);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.meter i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.big{font:700 clamp(40px,7vw,68px)/1 Lora,serif;white-space:nowrap}
+.sums{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0}
+.sums div{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px}
+.sums b{display:block;font:700 22px Lora,serif;white-space:nowrap}
+.sums small{color:var(--mute);font-size:14px}
+fieldset{border:0;padding:0;margin:18px 0 0}
+legend{font:700 17px Lora,serif;margin-bottom:4px}
+.about{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px)}
+.about h3{font-family:Lora,serif;font-size:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{border:1.5px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;font-size:15px}
+.cta{background:var(--gold);color:var(--ink)}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:clamp(20px,4vw,56px);align-items:center}
+.cta .logo b{font-size:34px}.cta .logo b i{color:var(--red)}
+.wl{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.wl input{flex:1 1 240px;border-color:rgba(0,0,0,.15)}
+#wlmsg{margin-top:12px;font-weight:500;min-height:1.6em}
+footer{padding:28px max(5vw,16px);font-size:14px;color:var(--mute);background:var(--paper)}
+footer .wrap{display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between}
+@media(max-width:980px){.pillars{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}.why,.dark .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.hero .wrap,.app,.about,.cta .wrap{grid-template-columns:minmax(0,1fr)}.links{order:3;width:100%;overflow-x:auto;flex-wrap:nowrap;gap:18px;padding-bottom:4px}.links a{flex:none}.steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}}
+@media(max-width:600px){nav .wrap{gap:10px}.logo b{font-size:21px}.logo small{display:none}nav .btn.gold{min-height:38px;padding:0 14px;font-size:14px}.lang button{padding:4px 9px}.hero .kv{width:8px}.pass{grid-template-columns:minmax(0,1fr) 64px;transform:none}.pass .stub{padding:20px 8px}.stamp{right:2%;width:84px;height:84px;font-size:10px}.timeline li{grid-template-columns:minmax(0,1fr);gap:4px}.row2{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.pillars div{border-left:0;padding:0}}
+@media(prefers-reduced-motion:reduce){.page{animation:none}html{scroll-behavior:auto}.meter i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="logo" href="#inicio"><b>AFRIK<i>A</i>NNE</b><small>From Africa to the world.</small></a>
+  <div class="links">
+    <a href="#inicio" data-i="nHome"></a><a href="#como-funciona" data-i="nHow"></a><a href="#ferramentas" data-i="nTools"></a><a href="#ia">AFRIKANNE AI</a><a href="#percurso" data-i="nPath"></a><a href="#orcamento" data-i="nBudget"></a><a href="#sobre" data-i="nAbout"></a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button id="lpt" aria-pressed="true">PT</button><button id="len" aria-pressed="false">EN</button>
+  </div>
+  <a class="btn gold" href="#comecar" data-i="getStarted"></a>
+</div></nav>
+
+<main class="page" data-p="inicio" hidden>
+<header class="hero band" id="top"><span class="kv"></span><div class="wrap">
+  <div>
+    <span class="eyebrow" data-i="tag"></span>
+    <h1><span data-i="h1a"></span><br><em data-i="h1b"></em></h1>
+    <p data-i="heroP"></p>
+    <div class="ctas">
+      <a class="btn gold" href="#percurso"><span data-i="ctaPath"></span> →</a>
+      <a class="btn" href="#como-funciona" data-i="nHow"></a>
+    </div>
+  </div>
+  <div class="scene" aria-hidden="true">
+    <svg class="sky" viewBox="0 0 400 220" aria-hidden="true" fill="#e9c98d"><rect x="0" y="150" width="400" height="70"/><rect x="30" y="110" width="60" height="110"/><path d="M30 110l30-26 30 26z"/><rect x="110" y="130" width="90" height="90"/><path d="M110 130l45-30 45 30z"/><rect x="214" y="60" width="34" height="160"/><path d="M214 60l17-46 17 46z"/><circle cx="231" cy="84" r="10" fill="#fbf5ea"/><rect x="262" y="120" width="56" height="100"/><path d="M262 120l28-34 28 34z"/><rect x="330" y="100" width="44" height="120"/><path d="M330 100l22-30 22 30z"/></svg>
+    <div class="pass">
+      <div class="main">
+        <small>AFRIKANNE · BOARDING PASS</small>
+        <div class="route">
+          <div><small data-i="from"></small><div class="code">AFR</div></div>
+          <div class="plane"><svg width="24" height="24" viewBox="0 0 24 24"><path fill="#1a1410" d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" transform="rotate(90 12 12)"/></svg></div>
+          <div><small data-i="to"></small><div class="code">UK</div></div>
+        </div>
+        <div class="grid">
+          <div><small data-i="pPass"></small><b data-i="pYou"></b></div>
+          <div><small data-i="pClass"></small><b data-i="pStudent"></b></div>
+          <div><small data-i="pGate"></small><b>2027</b></div>
+        </div>
+      </div>
+      <div class="stub"><small>SEAT</small><b>1A</b><div class="bars"></div></div>
+    </div>
+    <div class="stamp">FROM AFRICA<br>TO THE<br>WORLD</div>
+    <span class="note-hand" data-i="hand"></span>
+  </div>
+</div></header>
+<div class="kente" aria-hidden="true"></div>
+</main>
+
+<main class="page" data-p="como-funciona" hidden>
+<section class="band"><div class="wrap why">
+  <div>
+    <span class="eyebrow" data-i="whyEy"></span>
+    <h2><span data-i="whyH"></span> <span class="r">AFRIKANNE?</span></h2>
+    <p class="lead" data-i="whyP"></p>
+    <a class="more" href="#sobre"><span data-i="ourMission"></span> →</a>
+  </div>
+  <div class="pillars" id="pillars"></div>
+</div></section>
+
+<section class="band dark" id="how"><svg class="skyd" viewBox="0 0 400 220" aria-hidden="true" fill="#f2a51a"><rect x="0" y="150" width="400" height="70"/><rect x="30" y="110" width="60" height="110"/><path d="M30 110l30-26 30 26z"/><rect x="110" y="130" width="90" height="90"/><path d="M110 130l45-30 45 30z"/><rect x="214" y="60" width="34" height="160"/><path d="M214 60l17-46 17 46z"/><circle cx="231" cy="84" r="10" fill="#3a2614"/><rect x="262" y="120" width="56" height="100"/><path d="M262 120l28-34 28 34z"/><rect x="330" y="100" width="44" height="120"/><path d="M330 100l22-30 22 30z"/></svg><div class="wrap">
+  <div>
+    <span class="eyebrow" data-i="howEy"></span>
+    <h2><span data-i="howA"></span><br><em data-i="howB"></em></h2>
+    <p class="lead" data-i="howP"></p>
+    <a class="btn gold" href="#percurso"><span data-i="startNow"></span> →</a>
+  </div>
+  <ol class="steps" id="steps"></ol>
+</div></section>
+</main>
+
+
+
+<main class="page" data-p="ferramentas" hidden>
+<section class="band" id="tools"><div class="wrap">
+  <span class="eyebrow" data-i="toolsEy"></span>
+  <h2 data-i="toolsH"></h2>
+  <p class="lead" data-i="toolsP"></p>
+  <div class="tools" id="toolgrid"></div>
+</div></section>
+</main>
+
+<main class="page" data-p="ia" hidden>
+<section class="band"><div class="wrap">
+  <span class="badge s-live" id="aiStatus"></span>
+  <h2 style="margin-top:12px">AFRIKANNE AI</h2>
+  <p class="lead" data-i="aiP"></p>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="chat" aria-selected="true" data-i="tChat"></button>
+    <button role="tab" data-tab="ps" aria-selected="false" data-i="tPs"></button>
+    <button role="tab" data-tab="cv" aria-selected="false" data-i="tCv"></button>
+  </div>
+
+  <div class="tabp" data-tab="chat">
+    <div class="panel chat">
+      <div class="chatlog" id="chatlog" aria-live="polite"></div>
+      <div class="sugg" id="sugg"></div>
+      <form class="chatform" id="chatform">
+        <textarea id="chatin" rows="2" data-ph="chatPh"></textarea>
+        <button class="btn gold" type="submit" data-i="send"></button>
+      </form>
+    </div>
+  </div>
+
+  <div class="tabp" data-tab="ps" hidden>
+    <div class="app">
+      <form class="panel" id="psform">
+        <label for="pstype" data-i="psType"></label>
+        <select id="pstype"></select>
+        <div class="row2">
+          <div><label for="pscourse" data-i="psCourse"></label><input id="pscourse"></div>
+          <div><label for="psuni" data-i="psUni"></label><input id="psuni"></div>
+        </div>
+        <label for="pswhy" data-i="psWhy"></label><textarea id="pswhy" rows="3"></textarea>
+        <label for="psexp" data-i="psExp"></label><textarea id="psexp" rows="3"></textarea>
+        <label for="psgoal" data-i="psGoal"></label><textarea id="psgoal" rows="2"></textarea>
+        <label for="psdraft" data-i="psDraft"></label><textarea id="psdraft" rows="6"></textarea>
+        <div class="ctas" style="margin-top:16px">
+          <button class="btn gold" type="button" id="psplan" data-i="psPlan"></button>
+          <button class="btn" type="button" id="psrev" data-i="psRev"></button>
+        </div>
+      </form>
+      <div class="panel out" id="psout"><p class="note" data-i="psEmpty"></p></div>
+    </div>
+  </div>
+
+  <div class="tabp" data-tab="cv" hidden>
+    <div class="app">
+      <form class="panel" id="cvform">
+        <label for="cvfile" data-i="cvFile"></label>
+        <input type="file" id="cvfile" accept="application/pdf">
+        <label for="cvtext" data-i="cvText"></label><textarea id="cvtext" rows="6"></textarea>
+        <label for="cvgoal" data-i="cvGoal"></label><input id="cvgoal">
+        <div class="ctas" style="margin-top:16px"><button class="btn gold" type="submit" data-i="cvBtn"></button></div>
+      </form>
+      <div class="panel out" id="cvout"><p class="note" data-i="cvEmpty"></p></div>
+    </div>
+  </div>
+  <p class="note" data-i="aiDisc"></p>
+</div></section>
+</main>
+<main class="page" data-p="percurso" hidden>
+<section class="band" id="pathway"><div class="wrap">
+  <span class="badge s-live" data-i="sLive"></span>
+  <h2 style="margin-top:12px" data-i="pathH"></h2>
+  <p class="lead" data-i="pathP"></p>
+  <div class="app">
+    <form class="panel" id="pform">
+      <label for="pstart" data-i="qStart"></label>
+      <input type="month" id="pstart" value="2027-09">
+      <label for="pschool" data-i="qSchool"></label>
+      <select id="pschool"></select>
+      <label for="peng" data-i="qEng"></label>
+      <select id="peng"></select>
+      <label for="puni" data-i="qUni"></label>
+      <select id="puni"></select>
+      <label for="pmoney" data-i="qMoney"></label>
+      <select id="pmoney"></select>
+      <p class="note" data-i="pathNote"></p>
+    </form>
+    <div class="panel">
+      <div id="pflags"></div>
+      <div style="display:flex;justify-content:space-between;font-weight:600"><span data-i="progress"></span><span id="ppct">0%</span></div>
+      <div class="meter"><i id="pbar"></i></div>
+      <ol class="timeline" id="plist"></ol>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<main class="page" data-p="orcamento" hidden>
+<section class="band" id="budget" style="background:var(--paper)"><div class="wrap">
+  <span class="badge s-live" data-i="sLive"></span>
+  <h2 style="margin-top:12px" data-i="budH"></h2>
+  <p class="lead" data-i="budP"></p>
+  <div class="app">
+    <form class="panel" id="bform"></form>
+    <div class="panel">
+      <small style="color:var(--mute);font-weight:600" data-i="bTotal"></small>
+      <div class="big" id="btotal">0</div>
+      <div class="sums" id="bsums"></div>
+      <div id="bsave"></div>
+      <p class="note" data-i="budNote"></p>
+      <p class="note"><span data-i="official"></span> <a href="https://www.gov.uk/student-visa" target="_blank" rel="noopener">GOV.UK Student visa</a> · <a href="https://www.ukcisa.org.uk" target="_blank" rel="noopener">UKCISA</a> · <a href="https://www.ucas.com" target="_blank" rel="noopener">UCAS</a></p>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<main class="page" data-p="sobre" hidden>
+<section class="band" id="about"><div class="wrap about">
+  <div>
+    <h2 data-i="storyH"></h2>
+    <p data-i="story1"></p>
+    <p data-i="story2"></p>
+  </div>
+  <div>
+    <h3 data-i="missionH"></h3><p data-i="mission"></p>
+    <h3 data-i="visionH"></h3><p data-i="vision"></p>
+    <h3 data-i="valuesH"></h3><div class="chips" id="values"></div>
+  </div>
+</div></section>
+</main>
+
+<main class="page" data-p="comecar" hidden>
+<div class="kente" aria-hidden="true"></div>
+<section class="band cta" id="waitlist"><div class="wrap">
+  <div class="logo"><b>AFRIK<i>A</i>NNE</b><small style="color:var(--ink)">From Africa to the world.</small></div>
+  <div>
+    <h2 style="font-size:clamp(26px,3vw,34px)" data-i="wlH"></h2>
+    <p data-i="wlP"></p>
+    <form class="wl" id="wlform">
+      <input type="email" id="wlmail" required autocomplete="email" data-ph="wlPh">
+      <button class="btn dark" type="submit"><span data-i="wlBtn"></span> →</button>
+    </form>
+    <p id="wlmsg" role="status"></p>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <div><b style="color:var(--ink)">AFRIKANNE</b> · From Africa to the World<br><span data-i="foot"></span></div>
+  <div data-i="legal"></div>
+</div></footer>
+
+<script>
+{
+const T={
+pt:{aiP:"Pergunta o que quiseres sobre estudar fora, constrói o teu personal statement com um coach e recebe uma avaliação do teu CV.",tChat:"Assistente",tPs:"Personal statement",tCv:"Avaliar CV",chatPh:"Escreve a tua pergunta...",send:"Enviar",
+hello:"Olá! Sou a AFRIKANNE AI. Posso ajudar-te a escolher curso e universidade, perceber requisitos, custos, bolsas e o processo de candidatura. O que queres saber?",
+suggs:["Posso estudar no Reino Unido com as minhas qualificações angolanas?","Qual é a diferença entre Foundation Year e International Year One?","Como encontro bolsas para estudantes africanos?","O que é um CAS?"],
+psType:"O que estás a escrever?",psTypes:[["ucas","Personal statement (UCAS)"],["ml","Motivation letter"]],psCourse:"Curso",psUni:"Universidade (opcional)",psWhy:"Porque escolheste este curso?",psExp:"Experiências, projetos ou trabalho relevantes",psGoal:"Objetivos para o futuro",psDraft:"O teu rascunho (se já tiveres)",psPlan:"Ajudar a estruturar",psRev:"Avaliar o meu texto",psEmpty:"Preenche o que souberes. O coach ajuda-te a organizar as ideias e dá feedback ao teu texto. Ele não escreve o texto por ti: tem de ser teu.",
+cvFile:"Carrega o teu CV em PDF",cvText:"Ou cola aqui o texto do CV / percurso escolar",cvGoal:"Para quê? (ex.: BSc Economics no Reino Unido)",cvBtn:"Avaliar CV",cvEmpty:"O resultado aparece aqui: pontos fortes, lacunas e melhorias concretas.",
+aiDisc:"A AFRIKANNE AI pode errar. Confirma sempre requisitos, prazos, custos e regras de visto nas fontes oficiais. Não garantimos admissões.",
+aiLive:"Ligada",aiDemo:"Modo demonstração",demoTag:"Modo demonstração: a IA ainda não está ligada. Resposta de exemplo.",
+demoChat:"Quando a IA estiver ligada, vou pesquisar nas fontes oficiais (GOV.UK, UCAS e sites das universidades) e responder à tua pergunta com links para confirmares.",
+demoPs:"#### Pontos fortes\n- Aqui vais ver o que já funciona no teu texto.\n#### O que melhorar\n- Sugestões concretas, com base no que escreveste.\n#### Estrutura sugerida\n1. Motivação para o curso\n2. Experiências que o provam\n3. Objetivos futuros",
+demoCv:"#### Impressão geral\nAqui vais ver uma avaliação honesta do teu CV.\n#### Melhorias concretas\n1. A mais importante primeiro\n2. Depois as restantes",
+needInput:"Escreve ou carrega alguma coisa primeiro.",err:"Não foi possível responder agora. Tenta outra vez.",sources:"Fontes:",thinking:"A pensar",onlyPdf:"Só aceitamos PDF até 5 MB. Para Word, guarda como PDF ou cola o texto.",nHome:"Início",nHow:"Como funciona",nTools:"Ferramentas",nPath:"Percurso",nBudget:"Orçamento",nAbout:"Sobre",
+getStarted:"Começar",tag:"O teu percurso. A nossa missão.",h1a:"From Africa",h1b:"to the world.",ctaStory:"A nossa história",hand:"Grandes sonhos. Planos reais.",
+whyEy:"Mais do que informação",whyH:"Porquê a",whyP:"Não somos só uma plataforma. Somos um parceiro em cada etapa: da primeira pergunta até à tua carreira.",ourMission:"A nossa missão",
+pillars:[["cap","Percursos personalizados","Adaptados ao teu perfil, objetivos e orçamento."],["shield","Informação verificada","Sempre com ligação às fontes oficiais."],["spark","Assistente com IA","Respostas e orientação quando precisares."],["people","Comunidade africana","Estudantes, embaixadores e mentores como tu."]],
+howEy:"Como funciona",howA:"A tua jornada,",howB:"passo a passo.",howP:"Conta-nos sobre ti e transformamos isso num plano claro e personalizado.",startNow:"Começar agora",
+journey:[["search","1. Descobrir","Explora opções e encontra o teu lugar."],["doc","2. Candidatar","Orientação para te candidatares com confiança."],["plane","3. Chegar","Prepara a tua nova vida no Reino Unido."],["person","4. Pertencer","Encontra a tua comunidade."],["star","5. Prosperar","Constrói o teu futuro."]],
+toolsEy:"A plataforma",
+heroP:"A AFRIKANNE acompanha estudantes africanos em todo o caminho para estudar no estrangeiro: da primeira ideia até à integração no novo país. Começamos pelo Reino Unido.",
+ctaPath:"Criar o meu percurso",ctaWait:"Entrar na lista de espera",from:"De",to:"Para",pPass:"Passageiro",pYou:"Tu",pClass:"Classe",pStudent:"Estudante",pGate:"Início",
+probH:"Estudar fora não devia ser um labirinto.",probP:"A informação existe, mas está espalhada por agências, sites e redes sociais. Isto é o que mais trava os estudantes.",
+probs:["Não saber por onde começar","Requisitos de admissão pouco claros","Bolsas difíceis de encontrar","Custos reais desconhecidos","Vistos e documentos confusos","Chegar sem conhecer ninguém"],
+toolsH:"Uma jornada, dez ferramentas.",toolsP:"Cada ferramenta resolve um problema concreto. Indicamos claramente o que já funciona, o que está em desenvolvimento e o que está planeado.",
+sLive:"Disponível (versão de teste)",sDev:"Em desenvolvimento",sPlan:"Planeado",tryIt:"Experimentar",
+tools:[["University Matcher","Universidades e cursos compatíveis com as tuas notas, inglês e orçamento.","dev"],["AFRIKANNE AI","Assistente, coach de personal statement e avaliação de CV.","live","#ia"],["Build My Pathway","O teu plano passo a passo, com prazos e progresso.","live","#percurso"],["Scholarship Finder","Bolsas filtradas por nacionalidade, curso e prazo.","plan"],["Budget Planner","Quanto custa realmente estudar e viver fora.","live","#orcamento"],["Student Dashboard","Tudo o que guardaste e os teus próximos passos num só lugar.","plan"],["Application Guidance","Documentos, personal statement e prazos, organizados.","plan"],["English & Foundation","IELTS, Foundation Year, International Year One e Pre-Master's.","plan"],["Student Life","Alojamento, transportes, banco e cultura no novo país.","plan"],["Community","Estudantes, mentores e embaixadores que já fizeram o caminho.","plan"]],
+pathH:"Build My Pathway",pathP:"Responde a cinco perguntas e recebe um plano mês a mês. Marca cada etapa à medida que avanças.",
+qStart:"Quando queres começar a universidade?",qSchool:"Já terminaste o ensino secundário?",qEng:"Qual é o teu nível de inglês?",qUni:"Já escolheste curso e universidades?",qMoney:"Já tens um plano para financiar os estudos?",
+oSchool:[["done","Sim, já terminei"],["now","Estou no último ano"],["no","Ainda não"]],
+oEng:[["test","Tenho IELTS / TOEFL / PTE"],["adv","Avançado, sem teste"],["mid","Intermédio"],["low","Básico"]],
+oYN:[["yes","Sim"],["some","Mais ou menos"],["no","Ainda não"]],
+pathNote:"As datas são indicativas. Confirma sempre os prazos oficiais da universidade, da UCAS e do visto.",
+progress:"Progresso",tight:"O teu prazo é apertado. Pode valer a pena considerar uma data de início mais tarde.",past:"Escolhe uma data de início no futuro.",
+fEng:"Vais precisar de prova de inglês. Reserva tempo para um curso e para o exame.",fFound:"Pode ser necessário um Foundation Year ou International Year One. Confirma com cada universidade.",fMoney:"Começa o planeamento financeiro cedo. Usa o Budget Planner abaixo.",
+steps:[["Avaliar o teu perfil académico",0],["Melhorar o inglês e marcar o exame",0,"eng"],["Escolher o curso",1,"uni"],["Selecionar universidades",1,"uni"],["Preparar documentos e traduções",2],["Procurar bolsas e financiamento",2],["Enviar candidaturas",3],["Receber e avaliar ofertas",5],["Preparar o processo de visto",7],["Procurar alojamento",8],["Planear a viagem",9],["Preparar a chegada",10],["Começar a universidade e integrar-te",11]],
+budH:"Budget Planner",budP:"Coloca os teus próprios valores e vê o custo total do curso. Não inventamos preços: usa os valores oficiais da tua universidade e cidade.",
+cur:"Moeda",years:"Duração do curso (anos)",gOnce:"Custos únicos",gYear:"Por ano",gMonth:"Por mês (vida)",
+fields:{app:"Candidatura",dep:"Depósito universitário",visa:"Visto",ihs:"Seguro / taxa de saúde",flight:"Voos",emerg:"Fundo de emergência",tuition:"Propinas",books:"Material académico",rent:"Alojamento",food:"Alimentação",trans:"Transportes",phone:"Telemóvel e internet",pers:"Despesas pessoais"},
+saved:"Já poupado",monthsLeft:"Meses até começar",
+bTotal:"Custo total estimado do curso",sOnce:"Custos únicos",sYear:"Por ano (propinas + vida)",sMonth:"Vida por mês",
+needSave:"Para cobrir o primeiro ano, precisas de poupar cerca de {x} por mês.",
+budNote:"Estimativa com base nos teus valores. Não é uma cotação.",official:"Fontes oficiais:",
+storyH:"Nasceu de uma experiência real.",story1:"A AFRIKANNE foi criada por uma estudante angolana de Business Management with Marketing na University of Greenwich, em Londres. No seu próprio percurso encontrou informação dispersa, pouca orientação e custos difíceis de prever.",story2:"Transformámos essas dificuldades numa plataforma para que outros estudantes africanos decidam com mais informação, mais autonomia e menos intermediários.",
+missionH:"Missão",mission:"Democratizar o acesso dos estudantes africanos à educação internacional, com informação, tecnologia, orientação e comunidade.",
+visionH:"Visão",vision:"Ser a plataforma de referência para estudantes africanos que querem estudar, viver e construir carreira no estrangeiro.",
+valuesH:"Valores",values:["Acessibilidade","Educação","Transparência","Inovação","Inclusão","Comunidade","Empoderamento","Confiança"],
+wlH:"Pronto para encontrar o teu percurso?",wlP:"Estamos a construir algo para estudantes africanos. Deixa o teu email para saberes quando abrirmos.",wlPh:"o-teu@email.com",wlBtn:"Juntar-me",
+wlMsg:"Obrigado! A lista de espera ainda não está ligada nesta pré-visualização, por isso o teu email não foi guardado.",
+foot:"Startup em desenvolvimento. Orientação informativa, sem garantia de admissão.",legal:"Política de privacidade e termos: brevemente"},
+en:{aiP:"Ask anything about studying abroad, build your personal statement with a coach and get feedback on your CV.",tChat:"Assistant",tPs:"Personal statement",tCv:"CV review",chatPh:"Type your question...",send:"Send",
+hello:"Hi! I'm AFRIKANNE AI. I can help you choose a course and university, understand requirements, costs, scholarships and the application process. What would you like to know?",
+suggs:["Can I study in the UK with my Angolan qualifications?","What's the difference between a Foundation Year and International Year One?","How do I find scholarships for African students?","What is a CAS?"],
+psType:"What are you writing?",psTypes:[["ucas","Personal statement (UCAS)"],["ml","Motivation letter"]],psCourse:"Course",psUni:"University (optional)",psWhy:"Why did you choose this course?",psExp:"Relevant experience, projects or work",psGoal:"Your future goals",psDraft:"Your draft (if you have one)",psPlan:"Help me structure it",psRev:"Review my text",psEmpty:"Fill in what you can. The coach helps you organise your ideas and gives feedback on your text. It won't write it for you: it has to be yours.",
+cvFile:"Upload your CV as a PDF",cvText:"Or paste your CV / school record here",cvGoal:"What for? (e.g. BSc Economics in the UK)",cvBtn:"Review CV",cvEmpty:"Your results appear here: strengths, gaps and concrete improvements.",
+aiDisc:"AFRIKANNE AI can make mistakes. Always confirm requirements, deadlines, costs and visa rules on official sources. Admission is never guaranteed.",
+aiLive:"Connected",aiDemo:"Demo mode",demoTag:"Demo mode: the AI isn't connected yet. Sample answer.",
+demoChat:"Once the AI is connected, I'll search official sources (GOV.UK, UCAS and university websites) and answer your question with links so you can check.",
+demoPs:"#### Strengths\n- Here you'll see what already works in your text.\n#### What to improve\n- Specific suggestions based on what you wrote.\n#### Suggested structure\n1. Why this course\n2. Experiences that show it\n3. Future goals",
+demoCv:"#### Overall impression\nHere you'll get an honest review of your CV.\n#### Concrete improvements\n1. Most important first\n2. Then the rest",
+needInput:"Type or upload something first.",err:"Couldn't answer right now. Please try again.",sources:"Sources:",thinking:"Thinking",onlyPdf:"PDF only, up to 5 MB. For Word, save as PDF or paste the text.",nHome:"Home",nHow:"How it works",nTools:"Tools",nPath:"Pathway",nBudget:"Budget",nAbout:"About",
+getStarted:"Get started",tag:"Your pathway. Our mission.",h1a:"From Africa",h1b:"to the world.",ctaStory:"Our story",hand:"Big dreams. Real plans.",
+whyEy:"More than information",whyH:"Why",whyP:"We're not just a platform. We're your partner at every step: from your first question to your future career.",ourMission:"Our mission",
+pillars:[["cap","Personalised pathways","Tailored to your profile, goals and budget."],["shield","Verified information","Always linked to official sources."],["spark","AI-powered advisor","Answers and guidance whenever you need them."],["people","African community","Students, ambassadors and mentors like you."]],
+howEy:"How it works",howA:"Your journey,",howB:"step by step.",howP:"Tell us about yourself and we'll turn it into a clear, personalised plan.",startNow:"Start now",
+journey:[["search","1. Discover","Explore your options and find your fit."],["doc","2. Apply","Guidance to apply with confidence."],["plane","3. Arrive","Prepare for your new life in the UK."],["person","4. Belong","Find your community."],["star","5. Thrive","Build your future."]],
+toolsEy:"The platform",
+heroP:"AFRIKANNE guides African students through the whole journey of studying abroad: from the first idea to settling into a new country. We're starting with the United Kingdom.",
+ctaPath:"Build my pathway",ctaWait:"Join the waitlist",from:"From",to:"To",pPass:"Passenger",pYou:"You",pClass:"Class",pStudent:"Student",pGate:"Start",
+probH:"Studying abroad shouldn't feel like a maze.",probP:"The information exists, but it's scattered across agencies, websites and social media. This is what holds students back most.",
+probs:["Not knowing where to start","Unclear entry requirements","Scholarships that are hard to find","Real costs nobody explains","Confusing visas and documents","Arriving without knowing anyone"],
+toolsH:"One journey, ten tools.",toolsP:"Each tool solves one real problem. We say clearly what works today, what's in development and what's planned.",
+sLive:"Available (test version)",sDev:"In development",sPlan:"Planned",tryIt:"Try it",
+tools:[["University Matcher","Universities and courses that fit your grades, English and budget.","dev"],["AFRIKANNE AI","Assistant, personal statement coach and CV review.","live","#ia"],["Build My Pathway","Your step-by-step plan, with deadlines and progress.","live","#percurso"],["Scholarship Finder","Scholarships filtered by nationality, subject and deadline.","plan"],["Budget Planner","What it really costs to study and live abroad.","live","#orcamento"],["Student Dashboard","Everything you saved and your next steps in one place.","plan"],["Application Guidance","Documents, personal statement and deadlines, organised.","plan"],["English & Foundation","IELTS, Foundation Year, International Year One and Pre-Master's.","plan"],["Student Life","Housing, transport, banking and culture in your new country.","plan"],["Community","Students, mentors and ambassadors who've done it before.","plan"]],
+pathH:"Build My Pathway",pathP:"Answer five questions and get a month-by-month plan. Tick off each step as you go.",
+qStart:"When do you want to start university?",qSchool:"Have you finished secondary school?",qEng:"What's your English level?",qUni:"Have you chosen a course and universities?",qMoney:"Do you have a plan to fund your studies?",
+oSchool:[["done","Yes, I've finished"],["now","I'm in my final year"],["no","Not yet"]],
+oEng:[["test","I have IELTS / TOEFL / PTE"],["adv","Advanced, no test yet"],["mid","Intermediate"],["low","Basic"]],
+oYN:[["yes","Yes"],["some","Partly"],["no","Not yet"]],
+pathNote:"Dates are a guide. Always check the official university, UCAS and visa deadlines.",
+progress:"Progress",tight:"Your timeline is tight. A later start date may be worth considering.",past:"Pick a start date in the future.",
+fEng:"You'll need proof of English. Leave time for a course and the test.",fFound:"You may need a Foundation Year or International Year One. Check with each university.",fMoney:"Start financial planning early. Use the Budget Planner below.",
+steps:[["Assess your academic profile",0],["Improve your English and book the test",0,"eng"],["Choose your course",1,"uni"],["Shortlist universities",1,"uni"],["Prepare documents and translations",2],["Search for scholarships and funding",2],["Submit applications",3],["Receive and compare offers",5],["Prepare your visa application",7],["Find accommodation",8],["Plan your travel",9],["Get ready to arrive",10],["Start university and settle in",11]],
+budH:"Budget Planner",budP:"Enter your own figures and see the full cost of your course. We don't invent prices: use the official figures for your university and city.",
+cur:"Currency",years:"Course length (years)",gOnce:"One-off costs",gYear:"Per year",gMonth:"Per month (living)",
+fields:{app:"Application fee",dep:"University deposit",visa:"Visa",ihs:"Health insurance / surcharge",flight:"Flights",emerg:"Emergency fund",tuition:"Tuition fees",books:"Study materials",rent:"Accommodation",food:"Food",trans:"Transport",phone:"Phone and internet",pers:"Personal spending"},
+saved:"Already saved",monthsLeft:"Months until you start",
+bTotal:"Estimated total cost of your course",sOnce:"One-off costs",sYear:"Per year (tuition + living)",sMonth:"Living per month",
+needSave:"To cover your first year, you'd need to save about {x} a month.",
+budNote:"An estimate based on your figures. Not a quote.",official:"Official sources:",
+storyH:"Born from a real experience.",story1:"AFRIKANNE was started by an Angolan student of Business Management with Marketing at the University of Greenwich in London. On her own journey she found scattered information, little guidance and costs that were hard to predict.",story2:"We're turning those obstacles into a platform, so other African students can decide with better information, more independence and fewer middlemen.",
+missionH:"Mission",mission:"To open up international education to African students through information, technology, guidance and community.",
+visionH:"Vision",vision:"To be the go-to platform for African students who want to study, live and build careers abroad.",
+valuesH:"Values",values:["Accessibility","Education","Transparency","Innovation","Inclusion","Community","Empowerment","Trust"],
+wlH:"Ready to find your pathway?",wlP:"We're building something for African students. Leave your email to hear when we open.",wlPh:"your@email.com",wlBtn:"Join",
+wlMsg:"Thank you! The waitlist isn't connected in this preview yet, so your email wasn't saved.",
+foot:"A startup in development. Guidance only, no admission guarantees.",legal:"Privacy policy and terms: coming soon"}};
+
+let L="pt";
+try{const s=localStorage.getItem("afk-lang");if(s==="en"||s==="pt")L=s}catch(e){}
+const t=k=>T[L][k];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const state={done:{}};
+const IC={cap:'<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',spark:'<path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M12 8l1.5 2.5L16 12l-2.5 1.5L12 16l-1.5-2.5L8 12l2.5-1.5z"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 3-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2 5 5"/>',search:'<circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/>',doc:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 7h4"/>',plane:'<path d="M3 13l18-7-7 18-2-8z"/>',person:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-7 8-7s8 3 8 7"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>'};
+const svg=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
+
+
+function opts(sel,list){const v=sel.value;sel.innerHTML=list.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join("");if(v)sel.value=v}
+
+/* Budget */
+const BF={once:["app","dep","visa","ihs","flight","emerg"],year:["tuition","books"],month:["rent","food","trans","phone","pers"]};
+const bvals={};
+function buildBudget(){
+  const f=$("bform");
+  const grp=(key,list)=>`<fieldset><legend>${esc(t(key))}</legend><div class="row2">${list.map(k=>`<div><label for="b-${k}">${esc(t("fields")[k])}</label><input id="b-${k}" type="number" min="0" inputmode="decimal" placeholder="0" value="${bvals[k]??""}"></div>`).join("")}</div></fieldset>`;
+  f.innerHTML=`<div class="row2"><div><label for="bcur">${esc(t("cur"))}</label><select id="bcur">${["GBP","EUR","USD","AOA"].map(c=>`<option${c===(bvals.cur||"GBP")?" selected":""}>${c}</option>`).join("")}</select></div><div><label for="byears">${esc(t("years"))}</label><input id="byears" type="number" min="1" max="7" value="${bvals.years??3}"></div></div>`
+   +grp("gYear",BF.year)+grp("gMonth",BF.month)+grp("gOnce",BF.once)
+   +`<fieldset><div class="row2"><div><label for="bsaved">${esc(t("saved"))}</label><input id="bsaved" type="number" min="0" placeholder="0" value="${bvals.saved??""}"></div><div><label for="bmonths">${esc(t("monthsLeft"))}</label><input id="bmonths" type="number" min="1" placeholder="12" value="${bvals.months??""}"></div></div></fieldset>`;
+  calcBudget();
+}
+function num(id){const v=parseFloat($(id).value);return isFinite(v)&&v>0?v:0}
+function calcBudget(){
+  const cur=$("bcur").value;bvals.cur=cur;
+  const fmt=n=>new Intl.NumberFormat(L==="pt"?"pt-PT":"en-GB",{style:"currency",currency:cur,maximumFractionDigits:0}).format(n);
+  const g=k=>{const v=num("b-"+k);bvals[k]=$("b-"+k).value;return v};
+  const once=BF.once.reduce((a,k)=>a+g(k),0);
+  const month=BF.month.reduce((a,k)=>a+g(k),0);
+  const year=BF.year.reduce((a,k)=>a+g(k),0)+month*12;
+  const yrs=Math.max(1,num("byears")||1);bvals.years=$("byears").value;
+  bvals.saved=$("bsaved").value;bvals.months=$("bmonths").value;
+  const total=once+year*yrs;
+  $("btotal").textContent=fmt(total);
+  $("bsums").innerHTML=[[t("sYear"),year],[t("sMonth"),month],[t("sOnce"),once]].map(([l,v])=>`<div><small>${esc(l)}</small><b>${esc(fmt(v))}</b></div>`).join("");
+  const need=once+year-num("bsaved"),m=num("bmonths");
+  $("bsave").innerHTML=(m&&need>0)?`<p class="flag">${esc(t("needSave").replace("{x}",fmt(need/m)))}</p>`:"";
+}
+
+/* Pathway */
+function buildPath(){
+  const start=$("pstart").value;const [y,mo]=start.split("-").map(Number);
+  const flags=[];const list=$("plist");
+  if(!y){list.innerHTML="";return}
+  const now=new Date();const nowIdx=now.getFullYear()*12+now.getMonth();
+  const startIdx=y*12+(mo-1);const avail=startIdx-nowIdx;
+  const eng=$("peng").value,school=$("pschool").value,uni=$("puni").value,money=$("pmoney").value;
+  if(avail<=0){$("pflags").innerHTML=`<p class="flag">${esc(t("past"))}</p>`;list.innerHTML="";setPct();return}
+  if(avail<10)flags.push(t("tight"));
+  if(eng!=="test")flags.push(t("fEng"));
+  if(eng==="low"||eng==="mid"||school==="no")flags.push(t("fFound"));
+  if(money!=="yes")flags.push(t("fMoney"));
+  $("pflags").innerHTML=flags.map(f=>`<p class="flag">${esc(f)}</p>`).join("");
+  const steps=t("steps").filter(s=>!(s[2]==="eng"&&eng==="test")&&!(s[2]==="uni"&&uni==="yes"));
+  const scale=Math.min(1,avail/12);
+  const lead=Math.max(avail,1);
+  const mfmt=new Intl.DateTimeFormat(L==="pt"?"pt-PT":"en-GB",{month:"short",year:"numeric"});
+  list.innerHTML=steps.map((s,i)=>{
+    const offs=avail>12?(avail-12)+s[1]:Math.round(s[1]*scale);
+    const idx=Math.min(nowIdx+(i===0?0:offs),startIdx);
+    const d=new Date(Math.floor(idx/12),idx%12,1);
+    const key=s[0]+"";const id="st"+i;const dn=state.done[i];
+    return `<li class="${dn?"done":""}"><span class="when">${esc(mfmt.format(d))}</span><label for="${id}"><input type="checkbox" id="${id}" data-n="${i}"${dn?" checked":""}><span>${esc(s[0])}</span></label></li>`;
+  }).join("");
+  setPct();
+}
+function setPct(){
+  const boxes=[...document.querySelectorAll("#plist input")];
+  const p=boxes.length?Math.round(boxes.filter(b=>b.checked).length/boxes.length*100):0;
+  $("ppct").textContent=p+"%";$("pbar").style.width=p+"%";
+}
+
+function render(){
+  document.documentElement.lang=L;
+  document.querySelectorAll("[data-i]").forEach(el=>{el.textContent=t(el.dataset.i)});
+  document.querySelectorAll("[data-ph]").forEach(el=>{el.placeholder=t(el.dataset.ph)});
+  $("lpt").setAttribute("aria-pressed",L==="pt");$("len").setAttribute("aria-pressed",L==="en");
+  $("pillars").innerHTML=t("pillars").map(([k,h,p])=>`<div><span class="ic">${svg(k)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+  $("steps").innerHTML=t("journey").map(([k,h,p])=>`<li><span class="stepic">${svg(k)}</span><b>${esc(h)}</b>${esc(p)}</li>`).join("");
+  const cls={live:"s-live",dev:"s-dev",plan:"s-plan"},lab={live:t("sLive"),dev:t("sDev"),plan:t("sPlan")};
+  $("toolgrid").innerHTML=t("tools").map(([n,d,s,h])=>`<div class="tool"><span class="badge ${cls[s]}">${esc(lab[s])}</span><h3>${esc(n)}</h3><p>${esc(d)}</p>${h?`<a href="${h}">${esc(t("tryIt"))} →</a>`:""}</div>`).join("");
+  $("values").innerHTML=t("values").map(v=>`<span>${esc(v)}</span>`).join("");
+  opts($("pschool"),t("oSchool"));opts($("peng"),t("oEng"));opts($("puni"),t("oYN"));opts($("pmoney"),t("oYN"));
+  if(!$("puni").dataset.init){$("puni").value="no";$("pmoney").value="no";$("peng").value="mid";$("pschool").value="now";$("puni").dataset.init=1}
+  buildPath();buildBudget();
+  if(typeof renderAI==="function"&&$("chatlog"))renderAI();
+  if($("wlmsg").textContent)$("wlmsg").textContent=t("wlMsg");
+}
+function setLang(l){L=l;try{localStorage.setItem("afk-lang",l)}catch(e){}render()}
+$("lpt").addEventListener("click",()=>setLang("pt"));
+$("len").addEventListener("click",()=>setLang("en"));
+$("pform").addEventListener("input",()=>{state.done={};buildPath()});
+$("pform").addEventListener("submit",e=>e.preventDefault());
+$("plist").addEventListener("change",e=>{const n=e.target.dataset.n;if(n==null)return;state.done[n]=e.target.checked;e.target.closest("li").classList.toggle("done",e.target.checked);setPct()});
+$("bform").addEventListener("input",calcBudget);
+$("bform").addEventListener("submit",e=>e.preventDefault());
+$("wlform").addEventListener("submit",e=>{e.preventDefault();$("wlmsg").textContent=t("wlMsg")});
+
+/* ===== AFRIKANNE AI ===== */
+/* Fill these two after creating the Supabase project (Settings > API). Leave empty for demo mode. */
+const SUPABASE_URL="https://fvzyqixwkwtezaayppca.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_ahpWO-VSoo-ei0R_tP-Zkw_B1ye7CUA";
+const AI_URL=SUPABASE_URL?SUPABASE_URL+"/functions/v1/afrikanne-ai":"";
+function md(src){
+  const lines=esc(src).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>").split("\n");let out="",list="";
+  const close=()=>{if(list){out+=`</${list}>`;list=""}};
+  for(const l of lines){
+    let m;
+    if(m=l.match(/^#{1,6}\s+(.*)/)){close();out+=`<h4>${m[1]}</h4>`}
+    else if(m=l.match(/^\s*[-*]\s+(.*)/)){if(list!=="ul"){close();out+="<ul>";list="ul"}out+=`<li>${m[1]}</li>`}
+    else if(m=l.match(/^\s*\d+[.)]\s+(.*)/)){if(list!=="ol"){close();out+="<ol>";list="ol"}out+=`<li>${m[1]}</li>`}
+    else if(l.trim()){close();out+=`<p>${l}</p>`}
+  }
+  close();return out;
+}
+function srcHtml(src){return src&&src.length?`<div class="src">${esc(t("sources"))} ${src.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>`).join(" · ")}</div>`:""}
+async function callAI(body){
+  if(!AI_URL){await new Promise(r=>setTimeout(r,700));return{demo:true,text:t(body.mode==="ps"?"demoPs":body.mode==="cv"?"demoCv":"demoChat"),sources:[]}}
+  const r=await fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_ANON_KEY},body:JSON.stringify({...body,lang:L})});
+  const d=await r.json().catch(()=>({}));if(!r.ok||d.error)throw new Error(d.error||"error");return d;
+}
+const chat=[];
+function drawChat(pending){
+  const log=$("chatlog");
+  log.innerHTML=`<div class="msg a">${md(t("hello"))}</div>`+chat.map(m=>`<div class="msg ${m.role==="user"?"u":"a"}">${m.role==="user"?esc(m.content):(m.demo?`<span class="demo">${esc(t("demoTag"))}</span>`:"")+md(m.content)+srcHtml(m.sources)}</div>`).join("")+(pending?`<div class="msg a"><span class="dots">${esc(t("thinking"))}</span></div>`:"");
+  log.scrollTop=log.scrollHeight;
+  $("sugg").innerHTML=chat.length?"":t("suggs").map(q=>`<button type="button">${esc(q)}</button>`).join("");
+}
+let busy=false;
+async function ask(q){
+  q=q.trim();if(!q||busy)return;busy=true;
+  chat.push({role:"user",content:q});drawChat(true);$("chatin").value="";
+  try{const d=await callAI({mode:"chat",messages:chat.map(m=>({role:m.role,content:m.content}))});chat.push({role:"assistant",content:d.text,sources:d.sources,demo:d.demo})}
+  catch(e){chat.push({role:"assistant",content:t("err")})}
+  busy=false;drawChat(false);
+}
+$("chatform").addEventListener("submit",e=>{e.preventDefault();ask($("chatin").value)});
+$("chatin").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();ask($("chatin").value)}});
+$("sugg").addEventListener("click",e=>{if(e.target.tagName==="BUTTON")ask(e.target.textContent)});
+async function runTool(out,body){
+  out.innerHTML=`<p class="dots">${esc(t("thinking"))}</p>`;
+  if(innerWidth<860)out.scrollIntoView({behavior:"smooth",block:"start"});
+  try{const d=await callAI(body);out.innerHTML=(d.demo?`<span class="demo">${esc(t("demoTag"))}</span>`:"")+md(d.text)+srcHtml(d.sources)}
+  catch(e){out.innerHTML=`<p class="flag">${esc(t("err"))}</p>`}
+}
+function psText(task){
+  const v=id=>$(id).value.trim();const type=$("pstype").selectedOptions[0].textContent;
+  return `Task: ${task}\nDocument: ${type}\nCourse: ${v("pscourse")}\nUniversity: ${v("psuni")}\nWhy this course: ${v("pswhy")}\nExperience: ${v("psexp")}\nGoals: ${v("psgoal")}\nDraft:\n${v("psdraft")}`;
+}
+$("psplan").addEventListener("click",()=>{if(!($("pswhy").value+$("psexp").value+$("psdraft").value).trim()){$("psout").innerHTML=`<p class="flag">${esc(t("needInput"))}</p>`;return}runTool($("psout"),{mode:"ps",text:psText("Help me plan and structure my statement from my notes. Ask me questions to strengthen it.")})});
+$("psrev").addEventListener("click",()=>{if(!$("psdraft").value.trim()){$("psout").innerHTML=`<p class="flag">${esc(t("needInput"))}</p>`;return}runTool($("psout"),{mode:"ps",text:psText("Give detailed feedback on my draft.")})});
+$("cvform").addEventListener("submit",async e=>{
+  e.preventDefault();const f=$("cvfile").files[0];const txt=$("cvtext").value.trim();
+  if(!f&&!txt){$("cvout").innerHTML=`<p class="flag">${esc(t("needInput"))}</p>`;return}
+  let file=null;
+  if(f){if(f.type!=="application/pdf"||f.size>5e6){$("cvout").innerHTML=`<p class="flag">${esc(t("onlyPdf"))}</p>`;return}
+    const b64=await new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});file={type:"application/pdf",data:b64}}
+  runTool($("cvout"),{mode:"cv",file,text:`Goal: ${$("cvgoal").value.trim()||"not specified"}\n\n${txt}`});
+});
+document.querySelector(".tabs").addEventListener("click",e=>{
+  const b=e.target.closest("button[data-tab]");if(!b)return;
+  document.querySelectorAll(".tabs button").forEach(x=>x.setAttribute("aria-selected",x===b));
+  document.querySelectorAll(".tabp").forEach(p=>{p.hidden=p.dataset.tab!==b.dataset.tab});
+});
+function renderAI(){
+  $("aiStatus").textContent=AI_URL?t("aiLive"):t("aiDemo");
+  opts($("pstype"),t("psTypes"));drawChat(false);
+}
+const PAGES=["inicio","como-funciona","ferramentas","ia","percurso","orcamento","sobre","comecar"];
+function route(){
+  let h=location.hash.slice(1);if(!PAGES.includes(h))h="inicio";
+  document.querySelectorAll(".page").forEach(p=>{p.hidden=p.dataset.p!==h});
+  document.querySelectorAll(".links a").forEach(a=>{if(a.getAttribute("href")==="#"+h)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+render();route();
+}
+</script>
+</body>
+</html>
